@@ -24,8 +24,8 @@ def evaluate_prediction(
     failure_labels: List[str] = []
 
     if not intent_correct:
-        if predicted_intent == "fallback_general":
-            failure_labels.append("fallback_instead_of_intent")
+        if predicted_intent == "NO_MATCH":
+            failure_labels.append("unexpected_no_match")
         else:
             failure_labels.append("wrong_intent")
             failure_labels.append("intent_confusion")

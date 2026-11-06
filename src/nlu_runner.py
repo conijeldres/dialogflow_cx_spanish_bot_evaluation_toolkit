@@ -46,9 +46,15 @@ def evaluate_row(
         row["text"]
     )
 
-    predicted_intent = api_result[
+    raw_predicted_intent = api_result[
         "predicted_intent"
     ]
+
+    predicted_intent = (
+        raw_predicted_intent
+        if raw_predicted_intent
+        else "NO_MATCH"
+    )
 
     predicted_page = api_result[
         "current_page"
@@ -57,7 +63,7 @@ def evaluate_row(
     nlu_result = evaluate_prediction(
         test_id=row["test_id"],
         text=row["text"],
-        expected_intent=row["expected_intent"],
+        expected_intent=row["expected_agent_intent"],
         predicted_intent=predicted_intent,
         difficulty=row.get("difficulty", ""),
         variant=row.get("variant", ""),
@@ -140,8 +146,8 @@ def run_evaluation(
         evaluated_rows.append(result)
 
         print(
-            "  Expected intent: "
-            f"{row['expected_intent']}"
+            "  Expected agent intent: "
+            f"{row['expected_agent_intent']}"
         )
         print(
             "  Predicted intent: "
