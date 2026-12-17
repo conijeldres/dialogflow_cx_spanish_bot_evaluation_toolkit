@@ -1,82 +1,115 @@
 # Dialogflow CX Spanish Bot Evaluation Toolkit
 
-Toolkit reproducible para diseñar y evaluar un bot conversacional en español utilizando conceptos de Dialogflow CX, con foco en calidad NLU, diseño conversacional, fallbacks, escalamiento, QA y configuración segura de API.
+[English version](README.md)
 
-## Descripción general
+**Proyecto de portafolio desarrollado en Python para evaluar intents en español, diseñar conversaciones, auditar datos de entrenamiento y realizar experimentos NLU controlados en Dialogflow CX.**
 
-Dialogflow CX Spanish Bot Evaluation Toolkit es un proyecto independiente de portfolio diseñado para demostrar competencias prácticas en IA conversacional, evaluación NLU, arquitectura de Dialogflow CX, QA lingüístico y configuración segura de API.
+El agente demostrativo School Support Assistant aborda consultas administrativas de familias en un contexto educativo chileno: servicios de apoyo, entrevistas, documentación, inasistencias, horarios, derivaciones, asistencia humana y solicitudes fuera de alcance. No es un servicio escolar de producción ni está diseñado para tratar datos reales de estudiantes.
 
-El proyecto combina dos capas complementarias:
+## Competencias demostradas
 
-1. diseño y evaluación conversacional;
-2. configuración técnica para integración con Dialogflow CX.
+- Arquitectura de IA conversacional: intents, entidades, parámetros, flows, pages, transition routes, fulfillment y fallbacks.
+- NLU en español: variación lingüística, límites entre intents, ambigüedad y NO_MATCH.
+- Evaluación mediante API: solicitudes parametrizadas por versión, sesiones independientes y resultados estructurados en CSV.
+- Pruebas contextuales: clasificación single-turn y multiturn, con análisis del ámbito de los intents según la página.
+- Calidad de datos y diagnóstico: revisión de anotaciones de entidades, frases duplicadas y alcance de rutas.
+- Diseño experimental: réplicas de versiones, repetibilidad, análisis de regresiones, restauración y trazabilidad de evidencias.
 
-El caso de uso inicial es un bot de apoyo escolar en español para orientación administrativa dirigida a familias, situado en contexto educativo chileno.
+## Resultados destacados
 
-## Objetivos principales
+Estas cifras corresponden al benchmark de desarrollo del proyecto, no a rendimiento independiente en producción ni en un holdout.
 
-El proyecto busca demostrar comprensión práctica de:
+| Medición | Resultado |
+|---|---:|
+| Evaluación NLU inicial (6 nov. 2026) | 25/52 = 48,08 % |
+| V1 con protocolo original single-turn | 31/52 = 59,62 % |
+| V1 con protocolo contextualizado | 35/52 = 67,31 % |
+| V1 contextualizado: casos single-turn | 31/48 = 64,58 % |
+| V1 contextualizado: casos multiturn | 4/4 = 100 % |
+| Cuatro versiones de referencia, una ejecución por versión | 128/208 = 61,54 % |
+| Experimento de contacto humano, cuatro versiones | 128/208 = 61,54 % |
+| Experimento de horario de atención, cuatro versiones | 124/208 = 59,62 % |
 
-- agentes de Dialogflow CX;
-- flows y pages;
-- intents y training phrases;
-- entities y parameters;
-- transition routes;
-- fallbacks;
-- escalamiento a apoyo humano;
-- lógica de fulfillment;
-- pruebas de NLU;
-- QA conversacional;
-- variación lingüística del español;
-- configuración segura de entorno;
-- manejo de credenciales de API.
+**Hallazgos principales**
 
-## Caso de uso inicial
+1. El cambio de 31/52 a 35/52 en la misma V1 corrige el protocolo de evaluación: cuatro intents de entrevista requerían la página conversacional adecuada. No demuestra una mejora aislada del entrenamiento.
+2. Versiones creadas independientemente con contenido de configuración coincidente produjeron distintas predicciones. Entre cuatro referencias, 27 casos fueron siempre correctos, 16 siempre incorrectos y nueve variables.
+3. Las intervenciones replicadas de tres frases no mejoraron la exactitud agregada y no fueron promovidas. Las mejoras focalizadas deben contrastarse con posibles regresiones globales.
+4. La auditoría de 426 frases no vacías en 36 intents identificó siete grupos duplicados. Los probes distinguieron intents globalmente solapados de duplicados contextuales que cambiaron adecuadamente el intent entre la página inicial y la selección de profesional.
+5. En el control antes/después de la migración generativa, V1 obtuvo 35/52 en cada una de cuatro ejecuciones, con idénticas predicciones de intent. Esto no demuestra equivalencia de las funciones generativas.
 
-El bot inicial atiende solicitudes administrativas e informativas relacionadas con servicios de apoyo escolar.
+El [caso de estudio experimental](docs/experiments/README.es.md) documenta fechas, evidencias, intervenciones, comparaciones y limitaciones. El [registro experimental](docs/experiments/experiment_log.es.md) incluye evaluaciones fallidas e invalidadas, junto con las observaciones válidas.
 
-Ejemplos de uso:
+## Arquitectura y flujo de evaluación
 
-- consultar servicios de apoyo;
-- solicitar entrevista con un profesional;
-- preguntar qué documentos se requieren;
-- informar una inasistencia;
-- consultar horarios de atención;
-- pedir información de contacto;
-- preguntar por procedimientos de derivación;
-- solicitar asistencia humana;
-- manejar solicitudes ambiguas o fuera de alcance.
+```mermaid
+flowchart LR
+    A["Plan contextualizado (52 casos)"] --> B["Runner Python parametrizado por versión"]
+    B --> C["Dialogflow CX: versión del flujo especificada"]
+    C --> D["Intent, confianza, página activa"]
+    D --> E["Evidencia CSV"]
+    E --> F["Exactitud, repetibilidad, regresiones"]
+    F --> G["Intervención controlada de entrenamiento"]
+    G --> H["Réplicas versionadas"]
+    H --> B
+```
 
-El bot está diseñado únicamente con fines de evaluación y portfolio. No utiliza datos reales de estudiantes.
+Ejemplo de estado conversacional: una petición de entrevista lleva desde la página inicial del flujo a la selección del profesional. La solicitud específica posterior puede clasificarse mediante la ruta contextual correspondiente. Cada caso se ejecuta con una sesión nueva; una prueba multiturn conserva la misma sesión durante la preparación y el turno objetivo.
 
-## Áreas de evaluación
+El runner actual desactiva webhooks en las solicitudes evaluadas. La exactitud NLU compara el intent final con el esperado; se registran los intents de preparación y páginas, pero el benchmark no exige preparación ni destino correctos para asignar el acierto. El script posterior de probes de duplicados sí valida la preparación. El QA integral —extracción de entidades, completitud del flujo, fulfillment, escalamiento, fallback, claridad, tono, seguridad y utilidad— constituye otra capa de evaluación y no queda representado por las cifras de exactitud NLU.
 
-El toolkit evalúa:
+## Guía del repositorio
 
-1. Precisión de intención
-2. Extracción de entidades
-3. Completitud del flujo
-4. Calidad del fallback
-5. Adecuación del escalamiento
-6. Claridad de respuesta
-7. Tono y calidad lingüística
-8. Seguridad y privacidad
-9. Utilidad para el usuario
+| Área | Propósito |
+|---|---|
+| [data/evaluation/](data/evaluation/) | Planes de benchmark inicial y contextualizado |
+| [src/](src/) | Herramientas de evaluación, diagnóstico, intervención y versionado |
+| [scripts/](scripts/) | Utilidades locales de evaluación e inventario |
+| [docs/](docs/) | Diseño del agente y metodología de evaluación |
+| [docs/experiments/](docs/experiments/) | Informes experimentales bilingües e inventario |
+| [results/](results/) | Artefactos seleccionados para publicar; la evidencia histórica completa permanece en local |
 
-## Conceptos de Dialogflow CX
+### Documentos principales
 
-El proyecto documenta y aplica conceptos de Dialogflow CX como:
+- [Alcance del agente](docs/bot_scope.es.md)
+- [Diseño de Dialogflow CX](docs/dialogflow_cx_design.es.md)
+- [Metodología de evaluación](docs/evaluation_methodology.es.md)
+- [Métricas](docs/evaluation_metrics_es.md)
+- [Evaluación contextualizada](docs/experiments/05_contextualized_evaluation.es.md)
+- [Variabilidad entre versiones](docs/experiments/06_cross_version_variability.es.md)
+- [Auditoría global de duplicados](docs/experiments/10_duplicate_training_phrase_audit.es.md)
+- [Inventario de evidencias](docs/experiments/evidence_inventory_2026-12-17.csv)
 
-```text
-agents
-flows
-pages
-intents
-training phrases
-entities
-parameters
-transition routes
-fallbacks
-fulfillment
-session paths
-escalation
+## Reproducir una evaluación NLU
+
+El toolkit requiere Python, las dependencias de requirements.txt, un proyecto Google Cloud configurado y acceso a un agente Dialogflow CX con los datos y versiones pertinentes. El agente demostrativo privado, las credenciales y los checkpoints exportados no se incluyen en el toolkit público.
+
+1. Crear un entorno virtual e instalar las dependencias.
+2. Configurar el entorno según [configuración de credenciales](config/credentials_setup.es.md) y el archivo de ejemplo. Usar credenciales y agente propios autorizados.
+3. Revisar data/evaluation/nlu_test_plan_contextualized.csv y adaptarlo al agente si corresponde.
+4. Ejecutar sobre una versión conocida del agente. El ID 1 es un ejemplo y debe corresponder a la versión del flujo que se quiere evaluar.
+
+Windows:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m src.nlu_runner_version_param --version-id 1 --output results\nlu_reproduction.csv
+```
+
+Para comparar, conservar el identificador de versión evaluada y el plan de prueba, repetir la ejecución y contrastar las predicciones caso por caso. No ejecutar scripts que creen versiones, modifiquen frases de entrenamiento o restauren agentes en producción sin revisar su comportamiento y realizar respaldos adecuados.
+
+## Evidencias, limitaciones y trabajo futuro
+
+- El inventario contiene 70 archivos CSV de evaluación, cada uno con 52 filas de casos. Son 3.640 registros archivo-caso, no ejemplos independientes. La comprobación local de integridad confirmó las 70 huellas SHA-256 de origen.
+- Cuatro ejecuciones iniciales atribuidas a V2/V3 evaluaron por error V1 y se excluyeron de las comparaciones; hay además un resultado local mutable sin versión. Las ejecuciones corregidas están documentadas.
+- El benchmark se reutilizó durante el desarrollo; afirmar generalización independiente requeriría un nuevo holdout. La igualdad de configuración no demuestra igualdad de parámetros entrenados.
+- Los resultados son descriptivos y no se afirma significancia estadística ni impacto de un despliegue real.
+- Próximos pasos: ampliar cobertura independiente, mejorar la métrica multiturn, resolver límites entre intents y evaluar comportamiento de extremo a extremo.
+- Los artefactos, scripts y resultados requieren una revisión de privacidad y seguridad antes de publicarse. Snapshots brutos, credenciales y respaldos binarios quedan fuera del portafolio público.
+
+## Tecnologías
+
+Python · pandas · Google Cloud Dialogflow CX API · evidencia CSV · Git · diseño conversacional · QA lingüístico
+
+_Última actualización documental: 17 de diciembre de 2026._
