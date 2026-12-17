@@ -1,0 +1,16 @@
+﻿group_id,duplicate_type,intent
+1,EXACT,Derivaciones
+1,EXACT,Servicios de apoyo
+2,EXACT,Certificado por inasistencia
+2,EXACT,Certificados e informes
+2,EXACT,Entrega de documentos
+3,EXACT,Horario de atención
+3,EXACT,Horarios
+4,EXACT,Documentación
+4,EXACT,Documentos requeridos
+5,EXACT,Horario de atención
+5,EXACT,Horarios
+6,NORMALIZED,Contacto convivencia escolar
+6,NORMALIZED,Entrevista Convivencia Escolar
+7,NORMALIZED,Contacto orientación
+7,NORMALIZED,Entrevista Orientación

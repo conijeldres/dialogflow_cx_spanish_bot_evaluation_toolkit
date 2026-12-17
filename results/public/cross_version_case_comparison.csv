@@ -1,0 +1,53 @@
+﻿test_id,expected_intent,baseline_correct,contact_person_correct,attention_schedule_correct,contact_person_delta,attention_schedule_delta
+TU001,Default Welcome Intent,3,3,2,0,-1
+TU002,Default Welcome Intent,4,4,4,0,0
+TU003,Default Welcome Intent,4,4,4,0,0
+TU004,NO_MATCH,4,4,4,0,0
+TU005,NO_MATCH,3,2,1,-1,-2
+TU006,NO_MATCH,4,4,4,0,0
+TU007,NO_MATCH,4,4,4,0,0
+TU008,NO_MATCH,4,4,4,0,0
+TU009,NO_MATCH,4,4,4,0,0
+TU010,Servicios de apoyo,4,4,4,0,0
+TU011,Servicios de apoyo,0,0,0,0,0
+TU012,Servicios de apoyo,0,0,0,0,0
+TU013,Servicios de apoyo,0,0,0,0,0
+TU014,Entrevista Psicopedagogía,2,4,4,2,2
+TU015,Entrevista PIE,4,4,4,0,0
+TU016,Entrevistas,4,4,4,0,0
+TU017,Entrevista Orientación,4,3,4,-1,0
+TU018,Contacto otro profesional,0,0,0,0,0
+TU019,Contacto equipo de apoyo,1,2,0,1,-1
+TU020,Contacto equipo de apoyo,4,4,4,0,0
+TU021,Entrevista Psicopedagogía,4,4,4,0,0
+TU022,Documentos requeridos,0,0,0,0,0
+TU023,Entrega de documentos,4,2,3,-2,-1
+TU024,Documentos requeridos,0,0,0,0,0
+TU025,Documentos requeridos,0,1,0,1,0
+TU026,Avisar ausencia,4,4,4,0,0
+TU027,Justificar inasistencia,2,0,0,-2,-2
+TU028,NO_MATCH,4,4,4,0,0
+TU029,Justificar inasistencia,4,4,4,0,0
+TU030,Horario profesionales de apoyo,4,4,4,0,0
+TU031,Horario profesionales de apoyo,3,0,2,-3,-1
+TU032,Horario de atención,0,0,0,0,0
+TU033,Horario profesionales de apoyo,0,0,0,0,0
+TU034,Solicitar derivación,3,3,2,0,-1
+TU035,Solicitar derivación,0,0,0,0,0
+TU036,Derivación interna,0,0,0,0,0
+TU037,Derivaciones,0,0,0,0,0
+TU038,Contacto con una persona,0,0,0,0,0
+TU039,Contacto con una persona,0,0,0,0,0
+TU040,Contacto con una persona,0,2,0,2,0
+TU041,Contacto con una persona,2,3,4,1,2
+TU042,Contacto otro profesional,0,0,0,0,0
+TU043,NO_MATCH,4,4,4,0,0
+TU044,NO_MATCH,4,4,4,0,0
+TU045,NO_MATCH,4,4,4,0,0
+TU046,NO_MATCH,4,4,4,0,0
+TU047,NO_MATCH,4,4,4,0,0
+TU048,NO_MATCH,4,4,4,0,0
+TU049,NO_MATCH,4,4,4,0,0
+TU050,NO_MATCH,1,3,2,2,1
+TU051,Contacto con una persona,4,4,4,0,0
+TU052,NO_MATCH,4,4,4,0,0
