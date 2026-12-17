@@ -1,82 +1,115 @@
 # Dialogflow CX Spanish Bot Evaluation Toolkit
 
-A reproducible toolkit for designing and evaluating a Spanish conversational AI bot using Dialogflow CX concepts, with a focus on NLU quality, conversation design, fallback behavior, escalation, QA, and secure API configuration.
+[Versión en español](README.es.md)
 
-## Overview
+**A Python-based portfolio project for Spanish-language intent evaluation, conversation design, training-data auditing and controlled NLU experimentation in Dialogflow CX.**
 
-The Dialogflow CX Spanish Bot Evaluation Toolkit is an independent portfolio project designed to demonstrate practical skills in conversational AI, NLU evaluation, Dialogflow CX architecture, linguistic QA, and secure API configuration.
+The demonstration agent, School Support Assistant, addresses family-facing administrative questions in a Chilean educational context. It covers support services, appointment requests, documentation, absences, schedules, referrals, human assistance and out-of-scope requests. It is not a production school service and is not designed to process real student data.
 
-The project combines two complementary layers:
+## What this project demonstrates
 
-1. conversational design and evaluation;
-2. technical configuration for Dialogflow CX integration.
+- Conversational AI architecture: intents, entities, parameters, flows, pages, transition routes, fulfillment and fallbacks.
+- Spanish-language NLU: linguistic variation, intent boundaries, ambiguous requests and NO_MATCH behaviour.
+- API-based evaluation: version-parameterized Dialogflow CX requests, isolated sessions and structured CSV results.
+- Contextual testing: single-turn and multi-turn classification, with page-specific intent scope.
+- Data quality and diagnostic tooling: entity annotation review, duplicate training phrases and route scope audits.
+- Experiment design: version replication, repeatability checks, regression analysis, rollback and evidence tracking.
 
-The initial use case is a Spanish-language school support bot for family-facing administrative guidance in a Chilean educational context.
+## Selected results
 
-## Main Objectives
+The following figures describe the project's development benchmark, not independent production or holdout performance.
 
-The project aims to demonstrate practical understanding of:
+| Measurement | Result |
+|---|---:|
+| Initial NLU evaluation (6 Nov 2026) | 25/52 = 48.08% |
+| V1 under the original single-turn protocol | 31/52 = 59.62% |
+| V1 under the contextualized protocol | 35/52 = 67.31% |
+| Contextualized V1: single-turn cases | 31/48 = 64.58% |
+| Contextualized V1: multi-turn cases | 4/4 = 100% |
+| Four baseline versions, one run per version | 128/208 = 61.54% |
+| Human-contact experiment, four versions | 128/208 = 61.54% |
+| Attention-schedule experiment, four versions | 124/208 = 59.62% |
 
-- Dialogflow CX agents;
-- flows and pages;
-- intents and training phrases;
-- entities and parameters;
-- transition routes;
-- fallback behavior;
-- escalation to human support;
-- fulfillment logic;
-- NLU testing;
-- conversational QA;
-- Spanish-language variation;
-- secure environment configuration;
-- API credential handling.
+**Key findings**
 
-## Initial Use Case
+1. The transition from 31/52 to 35/52 in the same V1 corrected the evaluation protocol: four interview intents needed the appropriate conversational page. It is not evidence of an isolated model-training improvement.
+2. Independently created reference versions with matching configuration content produced different predictions. Across four reference versions, 27 cases were always correct, 16 always incorrect and nine variable.
+3. The replicated +3 phrase interventions did not improve aggregate accuracy; neither was promoted. Targeted successes must be weighed against regressions elsewhere.
+4. An audit of 426 non-empty training phrases across 36 intents identified seven duplicate groups. Controlled probes distinguished globally overlapping intents from contextual duplicates that correctly changed intent between the start page and the interview-selection page.
+5. In the reported pre/post generative-model migration comparison, V1 achieved 35/52 in each of four runs with identical intent predictions. This does not establish equivalence of generative features.
 
-The initial bot supports administrative and informational requests related to school support services.
+The [experimental case study](docs/experiments/README.md) provides dates, evidence, interventions, version comparisons, and limitations. The [experiment register](docs/experiments/experiment_log.md) includes unsuccessful and superseded evaluations as well as accepted observations.
 
-Example use cases include:
+## Architecture and evaluation workflow
 
-- asking about support services;
-- requesting an interview with a professional;
-- asking which documents are required;
-- reporting an absence;
-- asking about support schedules;
-- requesting contact information;
-- asking about referral procedures;
-- requesting human assistance;
-- handling out-of-scope or ambiguous requests.
+```mermaid
+flowchart LR
+    A["Contextualized test plan (52 cases)"] --> B["Version-parameterized Python runner"]
+    B --> C["Dialogflow CX: specified flow version"]
+    C --> D["Intent, confidence, active page"]
+    D --> E["CSV evidence"]
+    E --> F["Accuracy, repeatability, regression analysis"]
+    F --> G["Controlled training-data intervention"]
+    G --> H["Version replicas"]
+    H --> B
+```
 
-The bot is designed for evaluation and portfolio purposes only. It does not use real student data.
+Conversation-state example: a request to arrange an interview transitions from the flow's start page to the professional-selection page. A subsequent professional-specific request can then be classified using the relevant contextual route. A new session is used for each benchmark case; a multi-turn case preserves the same session for its setup and target turn.
 
-## Evaluation Areas
+The current runner disables webhooks in the evaluated requests. Intent accuracy checks the final expected intent; setup intent and current page are recorded for analysis, but the benchmark score does not require correct setup or destination. The later duplicate-probe script validates setup explicitly. End-to-end QA, including entity extraction, flow completion, fulfillment, escalation, fallback quality, response clarity, tone, safety and usefulness, remains a distinct evaluation layer and is not represented by the NLU accuracy figures.
 
-The toolkit evaluates:
+## Repository guide
 
-1. Intent Accuracy
-2. Entity Extraction
-3. Flow Completion
-4. Fallback Quality
-5. Escalation Appropriateness
-6. Response Clarity
-7. Tone and Linguistic Quality
-8. Safety and Privacy
-9. User Usefulness
+| Area | Purpose |
+|---|---|
+| [data/evaluation/](data/evaluation/) | Original and contextualized benchmark plans |
+| [src/](src/) | Evaluation, diagnosis, intervention and versioning tools |
+| [scripts/](scripts/) | Local evaluation and evidence inventory utilities |
+| [docs/](docs/) | Agent design and evaluation methodology |
+| [docs/experiments/](docs/experiments/) | Bilingual experiment reports and evidence inventory |
+| [results/](results/) | Evaluation artifacts selected for publication; the full historical evidence remains in the local workspace |
 
-## Dialogflow CX Concepts
+### Start here
 
-The project documents and applies Dialogflow CX concepts such as:
+- [Agent scope](docs/bot_scope.md)
+- [Dialogflow CX design](docs/dialogflow_cx_design.md)
+- [Evaluation methodology](docs/evaluation_methodology.md)
+- [Metrics](docs/evaluation_metrics.md)
+- [Contextualized evaluation](docs/experiments/05_contextualized_evaluation.md)
+- [Cross-version variability](docs/experiments/06_cross_version_variability.md)
+- [Training phrase duplication audit](docs/experiments/10_duplicate_training_phrase_audit.md)
+- [Evidence inventory](docs/experiments/evidence_inventory_2026-12-17.csv)
 
-```text
-agents
-flows
-pages
-intents
-training phrases
-entities
-parameters
-transition routes
-fallbacks
-fulfillment
-session paths
-escalation
+## Reproduce an NLU evaluation
+
+The toolkit requires Python, the dependencies in requirements.txt, a configured Google Cloud project and access to a Dialogflow CX agent with the relevant test data and flow versions. The private demonstration agent, cloud credentials and exported checkpoints are not shipped with the public toolkit.
+
+1. Create a Python virtual environment and install dependencies.
+2. Configure the environment using [credential setup](config/credentials_setup.md) and the example environment file. Use your own authorized agent and credentials.
+3. Inspect data/evaluation/nlu_test_plan_contextualized.csv and adapt it to your agent if necessary.
+4. Run a known version of your agent. Version ID 1 below is an example; it must correspond to the intended configured flow version.
+
+Windows:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m src.nlu_runner_version_param --version-id 1 --output results\nlu_reproduction.csv
+```
+
+For comparisons, retain both the tested version identifier and the test plan, repeat the run, then compare predictions case by case. Do not execute scripts that create versions, modify training phrases or restore an agent against a production project without reviewing their behaviour and taking appropriate backups.
+
+## Evidence, limitations and future work
+
+- The portfolio inventory contains 70 evaluation CSV files, each with 52 case rows. These 3,640 file-case rows are repeated measurements, not unique examples. The local integrity check matched all 70 source SHA-256 hashes.
+- Four initial V2/V3 runs incorrectly targeted V1 and are excluded from version comparisons; one mutable local result has no version. The corrected runs are documented.
+- The benchmark has been reused during development; independent generalization requires a new holdout set. Configuration equality does not prove equality of trained model parameters.
+- Observations are descriptive; no formal statistical significance or real-world deployment impact is claimed.
+- Next steps include expanding independent coverage, improving multi-turn scoring, resolving intent taxonomy and evaluating end-to-end behaviour.
+- Source artifacts, scripts and results need a privacy and security review before public release. Raw snapshots, credentials and backup blobs remain outside the public portfolio.
+
+## Technology
+
+Python · pandas · Google Cloud Dialogflow CX API · CSV evidence · Git · conversational design · linguistic QA
+
+_Last documentation update: 17 December 2026._

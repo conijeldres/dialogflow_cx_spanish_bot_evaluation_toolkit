@@ -14,3 +14,8 @@ service-account-key.json
 .DS_Store
 .vscode/
 .venv/
+
+# Local evaluation artifacts
+data/evaluation/nlu_test_set_backup.csv
+results/agent_intent_inventory.txt
+results/nlu_evaluation_results.csv

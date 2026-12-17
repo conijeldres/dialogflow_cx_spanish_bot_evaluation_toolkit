@@ -1,0 +1,67 @@
+# Experiment register and evidence status
+
+Retrospective record, 2026-12-17. Metrics come from the local inventory; case-level observations come from previously shared run and audit logs, unless otherwise indicated. See [evidence inventory](evidence_inventory_2026-12-17.csv). Raw CSVs and agent state have not been independently inspected in this documentation session.
+
+## Scope and measurement rules
+
+This retrospective register separates exploratory draft changes, protocol changes, version candidates, and read-only controls. Every inventory row refers to a 52-case CSV; 70 files = 3,640 file-case rows, not unique observations. The local inventory recalculates final-intent accuracy from expected_agent_intent and predicted_intent. All 70 reported/recalculated correct counts agree. Four invalid version claims are flagged plus one mutable local artifact. Remaining 65 are not automatically independently validated. The inventory is an indirect record of local source CSVs; original files remain in the repository workspace. SHA-256 fingerprints are recorded, but have not been recomputed here against original raw CSVs. Two files share a hash; equal hashes are not proof of independent trials.
+
+## Exploratory chronology
+
+| Date | State / intervention | Accuracy | CSV prefix |
+|---|---|---:|---|
+| 2026-11-06 | Initial benchmark | 25/52 (48.08%) | `nlu_evaluation_results_baseline_…` |
+| 2026-11-09 | Welcome phrase addition | 26/52 (50.00%) | `nlu_evaluation_results_after_welcome_fix_…` |
+| 2026-11-10 | Support contact candidate | 28/52 (53.85%) | `nlu_evaluation_results_contact_support_…` |
+| 2026-11-12 | Schedule + referral variants | 27/52 (51.92%) | `nlu_evaluation_results_after_tu031_tu034_…` |
+| 2026-11-12 | Restore historical 53.85% checkpoint | 27/52 (51.92%) | `nlu_evaluation_results_restored_53_85_…` |
+| 2026-11-12 | Support services additions | 27/52 (51.92%) | `nlu_evaluation_results_after_support_services_…` |
+| 2026-11-12 | Human contact additions | 31/52 (59.62%) | `nlu_evaluation_results_after_human_contact_run…` |
+| 2026-11-13 | Human contact round 2 | 29/52 (55.77%) | `nlu_evaluation_results_after_human_contact_round2_…` |
+| 2026-11-13 | Round 2 rollback | 29/52 (55.77%) | `nlu_evaluation_results_after_round2_rollback_…` |
+| 2026-11-13 | Late-arrival variants | 27/52 (51.92%) | `nlu_evaluation_results_after_late_variants_…` |
+| 2026-11-13 | Late-arrival rollback | 27/52 (51.92%) | `nlu_evaluation_results_after_justify_rollback_…` |
+| 2026-11-13 | Created flow version 1 (single-turn protocol) | 31/52 (59.62%) | `nlu_evaluation_results_version_1_…` |
+
+## Contextualized drafts
+
+| Date | State / intervention | Accuracy | CSV prefix |
+|---|---|---:|---|
+| 2026-11-16 | Draft: other professional +3 | 36/52 (69.23%) | `nlu_contextualized_draft_contact_other_…` |
+| 2026-11-16 | Draft retraining control | 36/52 (69.23%) | `nlu_contextualized_draft_retrain_…` |
+| 2026-11-16 | Draft: annotations removed | 32/52 (61.54%) | `nlu_contextualized_draft_clean_annotations_…` |
+| 2026-11-16 | Draft restored from V3 | 30/52 (57.69%) | `nlu_contextualized_draft_restored_v3_…` |
+
+## Actual tested versions
+
+| Version | Group | Correct / 52 | Accuracy | CSV prefix |
+|---|---|---:|---:|---|
+| V1 | Baseline | 35/52 | 67.31% | `nlu_contextualized_v1_run…` |
+| V2 | Other professional +3 | 34/52 | 65.38% | `nlu_contextualized_v2_valid_run…` |
+| V3 | Other professional +3 | 35/52 | 67.31% | `nlu_contextualized_v3_valid_run…` |
+| V4 | Baseline | 29/52 | 55.77% | `nlu_baseline_v4_…` |
+| V5 | Baseline | 31/52 | 59.62% | `nlu_baseline_v5_…` |
+| V6 | Baseline | 33/52 | 63.46% | `nlu_baseline_v6_…` |
+| V7 | Human contact +3 | 33/52 | 63.46% | `nlu_contact_person_v7_…` |
+| V8 | Human contact +3 | 31/52 | 59.62% | `nlu_contact_person_v8_…` |
+| V9 | Human contact +3 | 31/52 | 59.62% | `nlu_contact_person_v9_…` |
+| V10 | Human contact +3 | 33/52 | 63.46% | `nlu_contact_person_v10_…` |
+| V11 | Attention schedule +3 | 32/52 | 61.54% | `nlu_attention_schedule_v11_…` |
+| V12 | Attention schedule +3 | 31/52 | 59.62% | `nlu_attention_schedule_v12_…` |
+| V13 | Attention schedule +3 | 29/52 | 55.77% | `nlu_attention_schedule_v13_…` |
+| V14 | Attention schedule +3 | 32/52 | 61.54% | `nlu_attention_schedule_v14_…` |
+
+## Read-only diagnostics
+
+| Date | Diagnostic | Result | Decision |
+|---|---|---|---|
+| 2026-11-16 | Correct version routing | Four files actually evaluated V1 | Supersede mislabelled V2/V3 |
+| 2026-11-16 | Baseline cross-version case analysis | 27 stable correct / 16 stable wrong / 9 variable | Target persistent failures; use replicated comparisons |
+| 2026-11-30 | Schedule probes and structural comparison | TU032 0/4; candidate 124/208 | Do not promote |
+| 2026-12-17 | Generative configuration migration control | All 4 runs 35/52; no observed intent changes in logs | No change in NLU benchmark observed |
+| 2026-12-17 | Global phrase duplication and scope | 7 groups; 9 pair comparisons share scope | Separate contextual from global duplicates |
+| 2026-12-17 | Duplicate probes | 13 conditions, 52 target trials, no setup failure | Preserve contextual groups; inspect documentation boundary |
+
+## Next stage / limitations
+
+No further model optimization was performed in this documentation exercise. Exclude superseded files from version comparison tables, distinguish control and candidate versions, retain unsuccessful experiments, and create an untouched holdout before claiming generalization. Improve future multiturn scoring to require correct setup, intent and destination. Verify route fulfillment independently of intent accuracy. Review and redact artifacts, cloud project IDs, credentials, backups, and any personal data before publishing. Re-check the source CSVs and logs before publishing case-level claims not independently validated here.

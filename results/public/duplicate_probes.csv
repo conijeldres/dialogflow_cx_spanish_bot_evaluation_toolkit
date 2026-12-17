@@ -1,0 +1,53 @@
+﻿probe_id,group_id,context,version_id,setup_valid,predicted_intent,confidence,match_type,current_page,status
+G1-T1-START,1,START,1,,Servicios de apoyo,1.0,INTENT,Start Page,OBSERVED
+G1-T1-START,1,START,4,,Servicios de apoyo,1.0,INTENT,Start Page,OBSERVED
+G1-T1-START,1,START,5,,Servicios de apoyo,1.0,INTENT,Start Page,OBSERVED
+G1-T1-START,1,START,6,,Servicios de apoyo,1.0,INTENT,Start Page,OBSERVED
+G2-T1-START,2,START,1,,Entrega de documentos,1.0,INTENT,Start Page,OBSERVED
+G2-T1-START,2,START,4,,Entrega de documentos,1.0,INTENT,Start Page,OBSERVED
+G2-T1-START,2,START,5,,Entrega de documentos,1.0,INTENT,Start Page,OBSERVED
+G2-T1-START,2,START,6,,Entrega de documentos,1.0,INTENT,Start Page,OBSERVED
+G3-T1-START,3,START,1,,Horarios,1.0,INTENT,Opciones horarios,OBSERVED
+G3-T1-START,3,START,4,,Horarios,1.0,INTENT,Opciones horarios,OBSERVED
+G3-T1-START,3,START,5,,Horarios,1.0,INTENT,Opciones horarios,OBSERVED
+G3-T1-START,3,START,6,,Horarios,1.0,INTENT,Opciones horarios,OBSERVED
+G4-T1-START,4,START,1,,Documentos requeridos,1.0,INTENT,Start Page,OBSERVED
+G4-T1-START,4,START,4,,Documentos requeridos,1.0,INTENT,Start Page,OBSERVED
+G4-T1-START,4,START,5,,Documentos requeridos,1.0,INTENT,Start Page,OBSERVED
+G4-T1-START,4,START,6,,Documentos requeridos,1.0,INTENT,Start Page,OBSERVED
+G5-T1-START,5,START,1,,Horarios,1.0,INTENT,Opciones horarios,OBSERVED
+G5-T1-START,5,START,4,,Horarios,1.0,INTENT,Opciones horarios,OBSERVED
+G5-T1-START,5,START,5,,Horarios,1.0,INTENT,Opciones horarios,OBSERVED
+G5-T1-START,5,START,6,,Horarios,1.0,INTENT,Opciones horarios,OBSERVED
+G6-T1-START,6,START,1,,Contacto convivencia escolar,1.0,INTENT,Start Page,OBSERVED
+G6-T1-START,6,START,4,,Contacto convivencia escolar,1.0,INTENT,Start Page,OBSERVED
+G6-T1-START,6,START,5,,Contacto convivencia escolar,1.0,INTENT,Start Page,OBSERVED
+G6-T1-START,6,START,6,,Contacto convivencia escolar,1.0,INTENT,Start Page,OBSERVED
+G6-T1-INTERVIEW,6,INTERVIEW,1,True,Entrevista Convivencia Escolar,1.0,INTENT,Opciones entrevista convivencia escolar,OBSERVED
+G6-T1-INTERVIEW,6,INTERVIEW,4,True,Entrevista Convivencia Escolar,1.0,INTENT,Opciones entrevista convivencia escolar,OBSERVED
+G6-T1-INTERVIEW,6,INTERVIEW,5,True,Entrevista Convivencia Escolar,1.0,INTENT,Opciones entrevista convivencia escolar,OBSERVED
+G6-T1-INTERVIEW,6,INTERVIEW,6,True,Entrevista Convivencia Escolar,1.0,INTENT,Opciones entrevista convivencia escolar,OBSERVED
+G6-T2-START,6,START,1,,Contacto convivencia escolar,1.0,INTENT,Start Page,OBSERVED
+G6-T2-START,6,START,4,,Contacto convivencia escolar,1.0,INTENT,Start Page,OBSERVED
+G6-T2-START,6,START,5,,Contacto convivencia escolar,1.0,INTENT,Start Page,OBSERVED
+G6-T2-START,6,START,6,,Contacto convivencia escolar,1.0,INTENT,Start Page,OBSERVED
+G6-T2-INTERVIEW,6,INTERVIEW,1,True,Entrevista Convivencia Escolar,1.0,INTENT,Opciones entrevista convivencia escolar,OBSERVED
+G6-T2-INTERVIEW,6,INTERVIEW,4,True,Entrevista Convivencia Escolar,1.0,INTENT,Opciones entrevista convivencia escolar,OBSERVED
+G6-T2-INTERVIEW,6,INTERVIEW,5,True,Entrevista Convivencia Escolar,1.0,INTENT,Opciones entrevista convivencia escolar,OBSERVED
+G6-T2-INTERVIEW,6,INTERVIEW,6,True,Entrevista Convivencia Escolar,1.0,INTENT,Opciones entrevista convivencia escolar,OBSERVED
+G7-T1-START,7,START,1,,Contacto orientación,1.0,INTENT,Start Page,OBSERVED
+G7-T1-START,7,START,4,,Contacto orientación,1.0,INTENT,Start Page,OBSERVED
+G7-T1-START,7,START,5,,Contacto orientación,1.0,INTENT,Start Page,OBSERVED
+G7-T1-START,7,START,6,,Contacto orientación,1.0,INTENT,Start Page,OBSERVED
+G7-T1-INTERVIEW,7,INTERVIEW,1,True,Entrevista Orientación,1.0,INTENT,Opciones entrevista orientación,OBSERVED
+G7-T1-INTERVIEW,7,INTERVIEW,4,True,Entrevista Orientación,1.0,INTENT,Opciones entrevista orientación,OBSERVED
+G7-T1-INTERVIEW,7,INTERVIEW,5,True,Entrevista Orientación,1.0,INTENT,Opciones entrevista orientación,OBSERVED
+G7-T1-INTERVIEW,7,INTERVIEW,6,True,Entrevista Orientación,1.0,INTENT,Opciones entrevista orientación,OBSERVED
+G7-T2-START,7,START,1,,Contacto orientación,1.0,INTENT,Start Page,OBSERVED
+G7-T2-START,7,START,4,,Contacto orientación,1.0,INTENT,Start Page,OBSERVED
+G7-T2-START,7,START,5,,Contacto orientación,1.0,INTENT,Start Page,OBSERVED
+G7-T2-START,7,START,6,,Contacto orientación,1.0,INTENT,Start Page,OBSERVED
+G7-T2-INTERVIEW,7,INTERVIEW,1,True,Entrevista Orientación,1.0,INTENT,Opciones entrevista orientación,OBSERVED
+G7-T2-INTERVIEW,7,INTERVIEW,4,True,Entrevista Orientación,1.0,INTENT,Opciones entrevista orientación,OBSERVED
+G7-T2-INTERVIEW,7,INTERVIEW,5,True,Entrevista Orientación,1.0,INTENT,Opciones entrevista orientación,OBSERVED
+G7-T2-INTERVIEW,7,INTERVIEW,6,True,Entrevista Orientación,1.0,INTENT,Opciones entrevista orientación,OBSERVED
