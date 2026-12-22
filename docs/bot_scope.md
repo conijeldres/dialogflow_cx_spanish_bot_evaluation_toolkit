@@ -1,5 +1,7 @@
 # Bot Scope
 
+[Versión en español](bot_scope.es.md) | [Project home](../README.md)
+
 ## Project
 
 Dialogflow CX Spanish Bot Evaluation Toolkit

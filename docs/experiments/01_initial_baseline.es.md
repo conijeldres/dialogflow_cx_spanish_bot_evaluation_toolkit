@@ -1,5 +1,7 @@
 # Benchmark NLU inicial
 
+[Versión en inglés](01_initial_baseline.md) | [Inicio del proyecto](../../README.es.md) | [Índice de experimentos](README.es.md)
+
 Registro retrospectivo, 17-12-2026. Las métricas proceden del inventario local; las observaciones por caso, de los logs de ejecución y auditoría compartidos previamente, salvo indicación contraria. Véase el [inventario de evidencia](evidence_inventory_2026-12-17.csv). Los CSV originales y el estado del agente no se han inspeccionado de forma independiente durante esta sesión de documentación.
 
 ## Objetivo y alcance
@@ -20,3 +22,5 @@ Se utilizaron análisis por intent, inventarios de frases, confianza, ámbito de
 - `src/add_welcome_variant.py`, `src/nlu_runner.py`
 
 El conjunto de prueba se consultó repetidamente durante la mejora. Es un benchmark de desarrollo, no un conjunto independiente reservado.
+
+**Acceso a la evidencia publicada:** [predicciones por caso](../../results/public/nlu_predictions.csv) · [resumen por ejecución](../../results/public/nlu_run_summary.csv) · [guía de evidencias](../../results/public/README.es.md). Las referencias originales a CSV, logs y scripts históricos de los informes identifican artefactos locales; no todos se publican.

@@ -1,5 +1,7 @@
 # Initial NLU benchmark
 
+[Versión en español](01_initial_baseline.es.md) | [Project home](../../README.md) | [Experiment index](README.md)
+
 Retrospective record, 2026-12-17. Metrics come from the local inventory; case-level observations come from previously shared run and audit logs, unless otherwise indicated. See [evidence inventory](evidence_inventory_2026-12-17.csv). Raw CSVs and agent state have not been independently inspected in this documentation session.
 
 ## Objective and scope
@@ -20,3 +22,5 @@ The project used intent-level error analysis, phrase inventory, confidence, rout
 - `src/add_welcome_variant.py`, `src/nlu_runner.py`
 
 The test set was consulted repeatedly during improvement. It is a development benchmark, not an untouched holdout.
+
+**Published evidence:** [case-level predictions](../../results/public/nlu_predictions.csv) · [run summaries](../../results/public/nlu_run_summary.csv) · [evidence guide](../../results/public/README.md). Original references to historical CSVs, logs and scripts in the reports identify local artifacts; not all are published.

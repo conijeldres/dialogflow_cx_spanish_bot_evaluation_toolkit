@@ -1,5 +1,9 @@
 # Evaluation Metrics
 
+[Versión en español](evaluation_metrics_es.md) | [Project home](../README.md)
+
+**Scope:** Sections 1–10 describe the manual QA protocol and its proposed metrics. Section 11 distinguishes the automated experimental protocol.
+
 This document defines the evaluation criteria used by the `dialogflow_cx_spanish_bot_evaluation_toolkit`.
 
 The goal of the toolkit is to evaluate how reliably a Dialogflow CX agent classifies Spanish user utterances and routes them to the expected conversational state.
@@ -35,7 +39,7 @@ Detected intent: Derivaciones
 Result: Correct
 ```
 
-Ambiguous test cases are excluded from the primary Intent Accuracy calculation.
+In the manual protocol, ambiguous cases are recorded separately from primary intent accuracy. The automated benchmark uses a different rule, described at the end of this document.
 
 ---
 
@@ -252,7 +256,7 @@ notes
 
 ## 9. Future Metrics
 
-Once the automated evaluation pipeline is connected to Dialogflow CX, the toolkit should also calculate:
+The automated pipeline now performs the intent and accuracy comparisons described at the end. Additional metrics proposed for reporting include:
 
 - Precision per intent
 - Recall per intent
@@ -297,3 +301,18 @@ GENUINE AMBIGUITY
 The user utterance can reasonably correspond to more than one intent.
 
 The purpose of the toolkit is not only to measure accuracy, but also to help identify why an error occurred and whether changes to the training data improve the agent.
+
+## 11. Automated NLU benchmark metrics
+
+| Metric / concept | Operational definition |
+|---|---|
+| Intent accuracy | Cases where final expected intent = final predicted intent, divided by all 52 evaluated cases. Includes expected NO_MATCH. |
+| Single-turn result | Correct cases divided by the 48 single-turn cases in the contextualized plan. |
+| Multiturn result | Correct final intents divided by the 4 multiturn cases. Not equivalent to full conversational success. |
+| Prediction change | Cases whose predicted intent changes across two comparable runs. |
+| Improvement / regression | Incorrect-to-correct / correct-to-incorrect transition for the same case. |
+| Cohort comparison | Sum of correct results over 52 cases × 4 versions = 208 version-case observations; not 208 independent utterances. |
+
+The runner represents responses without a named intent match as NO_MATCH; match_type and confidence are retained for diagnostics. Expected NO_MATCH can be correct; unexpected NO_MATCH is an error. Confidence is not treated as a guarantee of correctness or a calibrated probability.
+
+The manual ambiguity exclusion rule **does not apply** retrospectively to the 52-case benchmark. Automated intent accuracy does not require a correct page or setup. See [methodology](evaluation_methodology.md), [contextualized evaluation](experiments/05_contextualized_evaluation.md) and [public evidence](../results/public/README.md).

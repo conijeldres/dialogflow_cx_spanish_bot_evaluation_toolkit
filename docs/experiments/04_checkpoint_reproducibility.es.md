@@ -1,5 +1,7 @@
 # Checkpoints, restauración y controles de evaluación
 
+[Versión en inglés](04_checkpoint_reproducibility.md) | [Inicio del proyecto](../../README.es.md) | [Índice de experimentos](README.es.md)
+
 Registro retrospectivo, 17-12-2026. Las métricas proceden del inventario local; las observaciones por caso, de los logs de ejecución y auditoría compartidos previamente, salvo indicación contraria. Véase el [inventario de evidencia](evidence_inventory_2026-12-17.csv). Los CSV originales y el estado del agente no se han inspeccionado de forma independiente durante esta sesión de documentación.
 
 ## Motivación
@@ -23,3 +25,5 @@ Las ejecuciones corregidas apuntaron explícitamente a la versión deseada. El r
 ## Hallazgo
 
 Igualdad de configuración, igualdad de puntuaciones e igualdad de predicciones son verificaciones diferentes. Restaurar y entrenar no reprodujo necesariamente la puntuación previa. Una versión constituye un control más sólido que reentrenar el borrador repetidamente, pero aun así hay que medir la reproducibilidad.
+
+**Acceso a la evidencia publicada:** [predicciones por caso](../../results/public/nlu_predictions.csv) · [resumen por ejecución](../../results/public/nlu_run_summary.csv) · [guía de evidencias](../../results/public/README.es.md). Las referencias originales a CSV, logs y scripts históricos de los informes identifican artefactos locales; no todos se publican.

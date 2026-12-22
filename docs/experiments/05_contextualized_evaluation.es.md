@@ -1,5 +1,7 @@
 # Evaluación contextualizada single-turn y multiturn
 
+[Versión en inglés](05_contextualized_evaluation.md) | [Inicio del proyecto](../../README.es.md) | [Índice de experimentos](README.es.md)
+
 Registro retrospectivo, 17-12-2026. Las métricas proceden del inventario local; las observaciones por caso, de los logs de ejecución y auditoría compartidos previamente, salvo indicación contraria. Véase el [inventario de evidencia](evidence_inventory_2026-12-17.csv). Los CSV originales y el estado del agente no se han inspeccionado de forma independiente durante esta sesión de documentación.
 
 ## Corrección metodológica
@@ -28,3 +30,5 @@ La métrica intent_correct del runner compara el intent final predicho con expec
 ```
 
 Entrada: `data/evaluation/nlu_test_plan_contextualized.csv`; evidencia: `nlu_evaluation_results_version_1_run1_2026-11-13.csv`, `nlu_contextual_version1_run1_2026-11-13.csv`, `nlu_contextualized_v1_run1_2026-11-16.csv` y repeticiones. Los antiguos CSV contextualizados usan test_mode en lugar de evaluation_mode; el inventario no calcula modos con ese esquema. Scripts: `src/build_contextualized_test_plan.py`, `src/test_psychoped_multiturn_v1.py`, `src/validate_page_only_multiturn_v1.py`.
+
+**Acceso a la evidencia publicada:** [predicciones por caso](../../results/public/nlu_predictions.csv) · [resumen por ejecución](../../results/public/nlu_run_summary.csv) · [guía de evidencias](../../results/public/README.es.md). Las referencias originales a CSV, logs y scripts históricos de los informes identifican artefactos locales; no todos se publican. Plan utilizado: [52 casos contextualizados](../../data/evaluation/nlu_test_plan_contextualized.csv).

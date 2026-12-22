@@ -1,6 +1,6 @@
 # Experimental evaluation — portfolio case study
 
-[Versión en español](README.es.md)
+[Versión en español](README.es.md) | [Project home](../../README.md)
 
 A retrospective case study of Spanish-language NLU evaluation, data quality, conversational scope and regression analysis. This independent demonstration concerns Chilean school administration; no deployment or real-user impact is claimed.
 
@@ -26,6 +26,10 @@ A retrospective case study of Spanish-language NLU evaluation, data quality, con
 - [Global duplication audit](10_duplicate_training_phrase_audit.md)
 - [Experiment register](experiment_log.md)
 
-[Local CSV evidence inventory](evidence_inventory_2026-12-17.csv).
+## Public evidence
 
-This package is a draft for review, reconstructed from user-supplied inventory and logs; it includes no raw agent exports or credentials. Recheck original artifacts before publishing. Accuracy is a development benchmark metric, not independent holdout performance.
+- [Inventory of 70 historical CSVs](evidence_inventory_2026-12-17.csv).
+- [Public results and field dictionary](../../results/public/README.md): 65 source files and 3,380 prediction records; five artifacts excluded.
+- [Technical glossary](../glossary.md).
+
+Published case study reconstructed from the inventory and shared execution logs. On 17 December 2026 the local SHA-256 check verified all 70 source hashes and the public export was generated. Reports retain their original limitations: case-level findings derive from execution logs and have not all been independently reaudited. Complete source files, agent exports and credentials are outside this public selection. Accuracy measures the development benchmark, not an independent holdout.

@@ -1,5 +1,7 @@
 # Cross-version repeatability and variability
 
+[Versión en español](06_cross_version_variability.es.md) | [Project home](../../README.md) | [Experiment index](README.md)
+
 Retrospective record, 2026-12-17. Metrics come from the local inventory; case-level observations come from previously shared run and audit logs, unless otherwise indicated. See [evidence inventory](evidence_inventory_2026-12-17.csv). Raw CSVs and agent state have not been independently inspected in this documentation session.
 
 ## Experiment design
@@ -34,3 +36,5 @@ The baseline group totals **128/208 = 61.54%** (one run per version). The 208 ob
 The observed output differences are compatible with training or serving variation, but the underlying mechanism is not established. Configuration comparison does not establish equality of trained model parameters. Repeat-run equality of intent predictions does not mean confidence values are identical.
 
 Evidence: `results/baseline_cross_version_case_analysis_2026-11-16.csv`; `src/create_baseline_replicates_v4_v6.py`, `src/compare_v2_v3_content.py`, `src/audit_nlu_settings_draft_versions.py`; source CSV prefixes in table. Do not include invalid original V2/V3 files.
+
+**Published evidence:** [case-level predictions](../../results/public/nlu_predictions.csv) · [run summaries](../../results/public/nlu_run_summary.csv) · [evidence guide](../../results/public/README.md). Original references to historical CSVs, logs and scripts in the reports identify local artifacts; not all are published. See also the [case-by-cohort comparison](../../results/public/cross_version_case_comparison.csv).

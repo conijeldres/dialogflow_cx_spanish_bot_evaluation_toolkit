@@ -1,6 +1,6 @@
 # Dialogflow CX Spanish Bot Evaluation Toolkit
 
-[Versión en español](README.es.md)
+[Versión en español](README.es.md) | [Experiments](docs/experiments/README.md) | [Public evidence](results/public/README.md) | [Glossary](docs/glossary.md)
 
 **A Python-based portfolio project for Spanish-language intent evaluation, conversation design, training-data auditing and controlled NLU experimentation in Dialogflow CX.**
 
@@ -66,8 +66,8 @@ The current runner disables webhooks in the evaluated requests. Intent accuracy 
 | [src/](src/) | Evaluation, diagnosis, intervention and versioning tools |
 | [scripts/](scripts/) | Local evaluation and evidence inventory utilities |
 | [docs/](docs/) | Agent design and evaluation methodology |
-| [docs/experiments/](docs/experiments/) | Bilingual experiment reports and evidence inventory |
-| [results/](results/) | Evaluation artifacts selected for publication; the full historical evidence remains in the local workspace |
+| [docs/experiments/](docs/experiments/README.md) | Bilingual experiment reports and evidence inventory |
+| [results/public/](results/public/README.md) | Selected public evidence; original CSVs remain in the local workspace |
 
 ### Start here
 
@@ -79,6 +79,8 @@ The current runner disables webhooks in the evaluated requests. Intent accuracy 
 - [Cross-version variability](docs/experiments/06_cross_version_variability.md)
 - [Training phrase duplication audit](docs/experiments/10_duplicate_training_phrase_audit.md)
 - [Evidence inventory](docs/experiments/evidence_inventory_2026-12-17.csv)
+- [Public evidence and field dictionary](results/public/README.md)
+- [Technical glossary](docs/glossary.md)
 
 ## Reproduce an NLU evaluation
 
@@ -106,10 +108,10 @@ For comparisons, retain both the tested version identifier and the test plan, re
 - The benchmark has been reused during development; independent generalization requires a new holdout set. Configuration equality does not prove equality of trained model parameters.
 - Observations are descriptive; no formal statistical significance or real-world deployment impact is claimed.
 - Next steps include expanding independent coverage, improving multi-turn scoring, resolving intent taxonomy and evaluating end-to-end behaviour.
-- Source artifacts, scripts and results need a privacy and security review before public release. Raw snapshots, credentials and backup blobs remain outside the public portfolio.
+- The 17 December public export includes 65 of the 70 inventoried CSVs (3,380 file-case records), with five artifacts excluded. Selected fields are published, not full agent resource paths or raw logs. Future releases still require privacy review. Raw snapshots, credentials and backup blobs remain local.
 
 ## Technology
 
 Python · pandas · Google Cloud Dialogflow CX API · CSV evidence · Git · conversational design · linguistic QA
 
-_Last documentation update: 17 December 2026._
+_Last documentation update: 22 December 2026. Experimental results reflect the record of 17 December._

@@ -1,6 +1,6 @@
 # Evaluación experimental — caso de estudio de portafolio
 
-[English version](README.md)
+[Versión en inglés](README.md) | [Inicio del proyecto](../../README.es.md)
 
 Caso de estudio retrospectivo de evaluación NLU en español, calidad de datos, ámbito conversacional y regresiones. Demostración independiente en administración escolar chilena; no se afirma despliegue ni impacto en usuarios reales.
 
@@ -26,6 +26,10 @@ Caso de estudio retrospectivo de evaluación NLU en español, calidad de datos, 
 - [Auditoría global de duplicados](10_duplicate_training_phrase_audit.es.md)
 - [Registro experimental](experiment_log.es.md)
 
-[Inventario local de CSV](evidence_inventory_2026-12-17.csv).
+## Evidencias públicas
 
-Paquete preliminar para revisión, reconstruido desde inventario y logs compartidos; no incluye exportaciones brutas ni credenciales. Contrastar artefactos originales antes de publicar. La exactitud corresponde al benchmark de desarrollo, no a rendimiento en holdout independiente.
+- [Inventario de los 70 CSV históricos](evidence_inventory_2026-12-17.csv).
+- [Resultados públicos y diccionario de campos](../../results/public/README.es.md): 65 archivos fuente y 3.380 registros de predicción; cinco artefactos excluidos.
+- [Glosario técnico](../glossary.es.md).
+
+Caso de estudio publicado a partir del inventario y los logs compartidos. El 17 de diciembre de 2026 se verificaron localmente las 70 huellas SHA-256 y se generó la exportación pública. Los informes conservan sus limitaciones originales: los hallazgos por caso proceden de los registros de ejecución y no todos se han auditado nuevamente de forma independiente. Los archivos fuente completos, exportaciones del agente y credenciales no forman parte de esta selección pública. La exactitud corresponde al benchmark de desarrollo, no a un holdout independiente.

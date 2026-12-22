@@ -1,5 +1,7 @@
 # Checkpoints, restoration and evaluation controls
 
+[Versión en español](04_checkpoint_reproducibility.es.md) | [Project home](../../README.md) | [Experiment index](README.md)
+
 Retrospective record, 2026-12-17. Metrics come from the local inventory; case-level observations come from previously shared run and audit logs, unless otherwise indicated. See [evidence inventory](evidence_inventory_2026-12-17.csv). Raw CSVs and agent state have not been independently inspected in this documentation session.
 
 ## Motivation
@@ -23,3 +25,5 @@ Corrected runs explicitly used the intended flow version. The general runner `sr
 ## Finding
 
 Configuration equality, identical scores and identical predictions are different checks. Restoration plus training did not necessarily reproduce a previous score. A version artifact is a stronger experimental control than repeated draft training, but reproducibility still must be measured.
+
+**Published evidence:** [case-level predictions](../../results/public/nlu_predictions.csv) · [run summaries](../../results/public/nlu_run_summary.csv) · [evidence guide](../../results/public/README.md). Original references to historical CSVs, logs and scripts in the reports identify local artifacts; not all are published.

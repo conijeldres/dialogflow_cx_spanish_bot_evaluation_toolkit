@@ -1,5 +1,7 @@
 # Auditoría de anotaciones de entidades
 
+[Versión en inglés](03_entity_annotation_audit.md) | [Inicio del proyecto](../../README.es.md) | [Índice de experimentos](README.es.md)
+
 Registro retrospectivo, 17-12-2026. Las métricas proceden del inventario local; las observaciones por caso, de los logs de ejecución y auditoría compartidos previamente, salvo indicación contraria. Véase el [inventario de evidencia](evidence_inventory_2026-12-17.csv). Los CSV originales y el estado del agente no se han inspeccionado de forma independiente durante esta sesión de documentación.
 
 ## Casos observados
@@ -23,3 +25,5 @@ El borrador previo a la limpieza obtuvo 36/52; después obtuvo 32/52 (un acierto
 ## Evidencia
 
 `results/intent_parameter_annotations.csv`; `src/parameter_audit.py`, `src/parameter_usage_audit.py`, `src/audit_contact_other_professional_parameters.py`, `src/audit_contact_other_professional_usage_final.py`, `src/clean_contact_other_professional_annotations.py`; CSV de borrador anteriores. Las anotaciones concretas proceden de los logs compartidos.
+
+**Acceso a la evidencia publicada:** [predicciones por caso](../../results/public/nlu_predictions.csv) · [resumen por ejecución](../../results/public/nlu_run_summary.csv) · [guía de evidencias](../../results/public/README.es.md). Las referencias originales a CSV, logs y scripts históricos de los informes identifican artefactos locales; no todos se publican.

@@ -1,5 +1,7 @@
 # Diseño de Dialogflow CX
 
+[Versión en inglés](dialogflow_cx_design.md) | [Inicio del proyecto](../README.es.md)
+
 ## Proyecto
 
 Dialogflow CX Spanish Bot Evaluation Toolkit
@@ -16,7 +18,7 @@ Su propósito es entregar orientación administrativa, identificar intents, reco
 
 ## Arquitectura del agente
 
-El agente se organiza en un flujo principal y varios flujos especializados.
+El siguiente esquema describe el diseño conceptual inicial por áreas funcionales, no un inventario de flujos desplegados. Las evaluaciones versionadas documentadas utilizan el Default Start Flow; los intents específicos de entrevista se activan en una página de selección de profesional. Véase la [evaluación contextualizada](experiments/05_contextualized_evaluation.es.md).
 
 ### Main Flow
 
@@ -139,3 +141,4 @@ solicitar_humano
 
 fuera_de_alcance
 → Human Escalation Flow
+```

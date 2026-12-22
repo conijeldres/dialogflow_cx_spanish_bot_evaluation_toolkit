@@ -1,5 +1,9 @@
 # Métricas de evaluación
 
+[Versión en inglés](evaluation_metrics.md) | [Inicio del proyecto](../README.es.md)
+
+**Alcance:** las secciones 1–10 describen el protocolo de QA manual y sus métricas propuestas. El protocolo experimental automatizado se distingue en la sección 11.
+
 Este documento define los criterios de evaluación utilizados por `dialogflow_cx_spanish_bot_evaluation_toolkit`.
 
 El objetivo del toolkit es evaluar con qué nivel de fiabilidad un agente de Dialogflow CX clasifica expresiones de usuarios en español y las dirige al estado conversacional esperado.
@@ -35,7 +39,7 @@ Intent detectada: Derivaciones
 Resultado: Correcto
 ```
 
-Los casos ambiguos se excluyen del cálculo principal de Exactitud de Intent.
+En el protocolo manual, los casos ambiguos se registran por separado del cálculo principal de exactitud. El benchmark automatizado utiliza otra regla, descrita al final de este documento.
 
 ---
 
@@ -252,7 +256,7 @@ notes
 
 ## 9. Métricas futuras
 
-Cuando el pipeline de evaluación automática esté conectado a Dialogflow CX, el toolkit también debería calcular:
+El pipeline automatizado ya realiza las comparaciones de exactitud e intent descritas al final. Como ampliación de métricas, se propone informar también:
 
 - Precisión por intent
 - Recall por intent
@@ -288,4 +292,27 @@ La intent es apropiada, pero las training phrases no representan suficientemente
 INTENT OVERLAP
 ```
 
-Dos
+Dos o más intents contienen training phrases semánticamente similares y compiten por la misma expresión.
+
+```text
+GENUINE AMBIGUITY
+```
+
+La expresión del usuario puede corresponder razonablemente a más de una intent.
+
+El propósito del toolkit no es solo medir la exactitud, sino también identificar por qué ocurrió un error y si los cambios en los datos de entrenamiento mejoran el agente.
+
+## 11. Métricas del benchmark NLU automatizado
+
+| Métrica / concepto | Definición operativa |
+|---|---|
+| Exactitud (accuracy) | Casos con intent final esperado = intent final predicho, divididos por los 52 casos evaluados. Incluye NO_MATCH esperado. |
+| Resultado single-turn | Aciertos divididos por los 48 casos single-turn del plan contextualizado. |
+| Resultado multiturn | Aciertos de intent final divididos por los 4 casos multiturn. No equivale a éxito conversacional integral. |
+| Cambio de predicción | Casos en que cambia el intent predicho entre dos ejecuciones comparables. |
+| Mejora / regresión | Transición de incorrecto a correcto / de correcto a incorrecto para el mismo caso. |
+| Comparación de cohortes | Suma de aciertos sobre 52 casos × 4 versiones = 208 observaciones versión-caso; no son 208 expresiones independientes. |
+
+El runner representa como NO_MATCH las respuestas que no constituyen una coincidencia de intent con nombre; conserva match_type y confidence para diagnóstico. NO_MATCH esperado puede ser un acierto; NO_MATCH inesperado es un fallo. El valor de confidence no se interpreta como garantía de corrección ni como probabilidad calibrada.
+
+La regla de exclusión de ambigüedades del protocolo manual **no se aplica** retrospectivamente al benchmark de 52 casos. La exactitud automatizada tampoco requiere acierto de página o de preparación. Véanse [metodología](evaluation_methodology.es.md), [evaluación contextualizada](experiments/05_contextualized_evaluation.es.md) y [evidencias públicas](../results/public/README.es.md).

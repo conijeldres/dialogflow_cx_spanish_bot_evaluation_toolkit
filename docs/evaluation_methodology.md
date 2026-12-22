@@ -1,5 +1,7 @@
 # Evaluation Methodology
 
+[Versión en español](evaluation_methodology.es.md) | [Project home](../README.md)
+
 ## Project
 
 Dialogflow CX Spanish Bot Evaluation Toolkit
@@ -39,7 +41,7 @@ The evaluation uses:
 
 Training phrases are used to define the intent space.
 
-Test utterances are kept separate and are designed to evaluate generalization.
+The initial design separates training phrases from test utterances. The 52-case benchmark was reused during development; it is not an independent holdout.
 
 ### Test Set Design
 
@@ -66,3 +68,12 @@ Intent accuracy measures the proportion of test utterances for which the predict
 ```text
 Intent Accuracy =
 correct intent predictions / total test utterances
+```
+
+## 2. Automated NLU protocol used in experiments
+
+The operational input is the [contextualized plan](../data/evaluation/nlu_test_plan_contextualized.csv), with 52 cases: 48 single-turn and 4 multiturn (TU014, TU015, TU017 and TU021). The original plan remains in [nlu_test_set.csv](../data/evaluation/nlu_test_set.csv). The [version-parameterized runner](../src/nlu_runner_version_param.py) creates a fresh session per case and disables webhooks. For multiturn cases, setup and target share the session.
+
+The implemented metric compares the final predicted intent with the expected intent, including cases where NO_MATCH is expected. It records active page and setup but does not require both to be correct for a case to count as correct. Entity, page, escalation, privacy and usefulness assessments are complementary QA layers; their results cannot be inferred from intent accuracy.
+
+Experimental comparisons use the same cases per version, with repeated runs and case-by-case analysis. The [case study](experiments/README.md) documents the methodological change and limitations. [Public evidence](../results/public/README.md) permits inspection of predictions and counts without access to the private agent.

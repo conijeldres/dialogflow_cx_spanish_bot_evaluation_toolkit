@@ -1,5 +1,7 @@
 # Experiment register and evidence status
 
+[Versión en español](experiment_log.es.md) | [Project home](../../README.md) | [Experiment index](README.md)
+
 Retrospective record, 2026-12-17. Metrics come from the local inventory; case-level observations come from previously shared run and audit logs, unless otherwise indicated. See [evidence inventory](evidence_inventory_2026-12-17.csv). Raw CSVs and agent state have not been independently inspected in this documentation session.
 
 ## Scope and measurement rules
@@ -65,3 +67,5 @@ This retrospective register separates exploratory draft changes, protocol change
 ## Next stage / limitations
 
 No further model optimization was performed in this documentation exercise. Exclude superseded files from version comparison tables, distinguish control and candidate versions, retain unsuccessful experiments, and create an untouched holdout before claiming generalization. Improve future multiturn scoring to require correct setup, intent and destination. Verify route fulfillment independently of intent accuracy. Review and redact artifacts, cloud project IDs, credentials, backups, and any personal data before publishing. Re-check the source CSVs and logs before publishing case-level claims not independently validated here.
+
+**Published evidence:** [case-level predictions](../../results/public/nlu_predictions.csv) · [run summaries](../../results/public/nlu_run_summary.csv) · [evidence guide](../../results/public/README.md). Original references to historical CSVs, logs and scripts in the reports identify local artifacts; not all are published. 17 December verification: the local check matched 70/70 source hashes; the exporter checked case and correctness counts and excluded the five flagged artifacts. This was not an agent reevaluation.

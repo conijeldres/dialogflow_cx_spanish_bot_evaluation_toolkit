@@ -1,5 +1,7 @@
 # Optimización exploratoria de frases de entrenamiento
 
+[Versión en inglés](02_training_phrase_optimization.md) | [Inicio del proyecto](../../README.es.md) | [Índice de experimentos](README.es.md)
+
 Registro retrospectivo, 17-12-2026. Las métricas proceden del inventario local; las observaciones por caso, de los logs de ejecución y auditoría compartidos previamente, salvo indicación contraria. Véase el [inventario de evidencia](evidence_inventory_2026-12-17.csv). Los CSV originales y el estado del agente no se han inspeccionado de forma independiente durante esta sesión de documentación.
 
 ## Método
@@ -37,3 +39,5 @@ Son estados exploratorios secuenciales, no réplicas independientes de tratamien
 ## Scripts y evidencia
 
 `src/add_*_variants.py`, `src/cleanup_contact_support_intent.py`, `src/cleanup_internal_referral_intent.py`, `src/remove_human_contact_variants_round2.py`, `src/remove_justify_late_variants.py`; los prefijos CSV de la tabla corresponden a `results/` local.
+
+**Acceso a la evidencia publicada:** [predicciones por caso](../../results/public/nlu_predictions.csv) · [resumen por ejecución](../../results/public/nlu_run_summary.csv) · [guía de evidencias](../../results/public/README.es.md). Las referencias originales a CSV, logs y scripts históricos de los informes identifican artefactos locales; no todos se publican.

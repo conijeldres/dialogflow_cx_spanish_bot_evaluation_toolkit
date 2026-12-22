@@ -1,5 +1,7 @@
 # Registro experimental y estado de evidencia
 
+[Versión en inglés](experiment_log.md) | [Inicio del proyecto](../../README.es.md) | [Índice de experimentos](README.es.md)
+
 Registro retrospectivo, 17-12-2026. Las métricas proceden del inventario local; las observaciones por caso, de los logs de ejecución y auditoría compartidos previamente, salvo indicación contraria. Véase el [inventario de evidencia](evidence_inventory_2026-12-17.csv). Los CSV originales y el estado del agente no se han inspeccionado de forma independiente durante esta sesión de documentación.
 
 ## Alcance y reglas de medición
@@ -65,3 +67,5 @@ Registro retrospectivo que separa cambios exploratorios de borrador, cambios de 
 ## Próxima etapa / limitaciones
 
 No se optimizó el modelo durante este ejercicio de documentación. Excluir archivos invalidados de comparaciones de versión, distinguir referencias y candidatas, conservar experimentos fallidos y crear un holdout intacto antes de afirmar generalización. Mejorar puntuación multiturn exigiendo preparación, intent y destino correctos. Evaluar fulfillment independientemente de exactitud NLU. Revisar y anonimizar artefactos, IDs de proyectos, credenciales, backups y datos personales antes de publicar. Contrastar CSV y logs originales antes de publicar afirmaciones por caso no validadas aquí de manera independiente.
+
+**Acceso a la evidencia publicada:** [predicciones por caso](../../results/public/nlu_predictions.csv) · [resumen por ejecución](../../results/public/nlu_run_summary.csv) · [guía de evidencias](../../results/public/README.es.md). Las referencias originales a CSV, logs y scripts históricos de los informes identifican artefactos locales; no todos se publican. Verificación del 17 de diciembre: la usuaria comprobó localmente 70/70 huellas; el exportador contrastó los recuentos de casos y aciertos y excluyó los cinco artefactos marcados. No fue una reevaluación del agente.

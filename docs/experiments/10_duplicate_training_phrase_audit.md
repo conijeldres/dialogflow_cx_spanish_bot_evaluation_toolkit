@@ -1,5 +1,7 @@
 # Global training phrase duplication and contextual probes
 
+[Versión en español](10_duplicate_training_phrase_audit.es.md) | [Project home](../../README.md) | [Experiment index](README.md)
+
 Retrospective record, 2026-12-17. Metrics come from the local inventory; case-level observations come from previously shared run and audit logs, unless otherwise indicated. See [evidence inventory](evidence_inventory_2026-12-17.csv). Raw CSVs and agent state have not been independently inspected in this documentation session.
 
 ## Read-only audit (2026-12-17)
@@ -23,3 +25,5 @@ V1/V4/V5/V6; 13 conditions per version (nine Start probes including case variant
 Exact-match agreement is not accuracy on unseen paraphrases, nor does confidence 1 establish semantic correctness. Preserve contextual duplicates for now; investigate global intent boundaries. Proposed next read-only diagnostic: Documentación vs Documentos requeridos (TU022, TU024, TU025 were persistently wrong in baseline versions), inspect fulfillment, annotations and scope before any isolated edit. No change was made to training phrases in this audit.
 
 Evidence: `results/global_training_phrase_duplicates_2026-12-17.csv`, `results/duplicate_training_phrase_probes_2026-12-17.csv`; `src/audit_global_training_phrase_duplicates.py`, `src/audit_duplicate_intent_scopes.py`, `src/probe_duplicate_training_phrases.py`. Scope counts derive from the shared textual audit; they indicate potential coexistence, not route condition satisfaction or reachability.
+
+**Published evidence:** [case-level predictions](../../results/public/nlu_predictions.csv) · [run summaries](../../results/public/nlu_run_summary.csv) · [evidence guide](../../results/public/README.md). Original references to historical CSVs, logs and scripts in the reports identify local artifacts; not all are published. See [duplicate-group members](../../results/public/duplicate_group_members.csv) and [duplicate probes](../../results/public/duplicate_probes.csv).
