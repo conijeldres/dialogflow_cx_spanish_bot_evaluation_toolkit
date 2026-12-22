@@ -12,6 +12,7 @@ A retrospective case study of Spanish-language NLU evaluation, data quality, con
 - Contact-person +3: 128/208; attention-schedule +3: 124/208; neither promoted.
 - 426 phrases across 36 intents audited; seven duplicate groups; 52 controlled probes (17 December).
 - Documentation boundary diagnostic (22 December): 100 target trials across four reference versions; 12/12 setup turns succeeded, but the tested context corrected none of the 12 target-case/version pairs.
+- Documentation boundary −3 (22 December): 136/208 (65.38%), +3.85 percentage points versus reference; TU025 improves from 0/4 to 4/4, TU023 regresses from 4/4 to 0/4. Candidates not promoted.
 
 ## Methods and evidence
 
@@ -26,6 +27,7 @@ A retrospective case study of Spanish-language NLU evaluation, data quality, con
 - [Gemini migration control](09_gemini_migration.md)
 - [Global duplication audit](10_duplicate_training_phrase_audit.md)
 - [11. Documentation intent boundary analysis](11_documentation_intent_boundary_analysis.md)
+- [12. Documentation intent boundary refinement](12_documentation_intent_boundary_refinement.md)
 - [Experiment register](experiment_log.md)
 
 ## Public evidence
@@ -33,6 +35,7 @@ A retrospective case study of Spanish-language NLU evaluation, data quality, con
 - [Inventory of 70 historical CSVs](evidence_inventory_2026-12-17.csv).
 - [Public results and field dictionary](../../results/public/README.md): 65 source files and 3,380 prediction records; five artifacts excluded.
 - [Documentation controlled probes (22 December)](../../results/public/documentation_controlled_probes_2026-12-22.csv): 100 target records, separate from the historical 3,380 predictions.
+- [Documentation cross-version comparison](../../results/public/documentation_boundary_cross_version_comparison_2026-12-22.csv) (52 rows) and [run validation](../../results/public/documentation_boundary_csv_validation_2026-12-22.csv) (16 rows), separate from the historical inventory.
 - [Technical glossary](../glossary.md).
 
 Published case study reconstructed from the inventory and shared execution logs. On 17 December 2026 the local SHA-256 check verified all 70 source hashes and the public export was generated. Reports retain their original limitations: case-level findings derive from execution logs and have not all been independently reaudited. Complete source files, agent exports and credentials are outside this public selection. Accuracy measures the development benchmark, not an independent holdout.

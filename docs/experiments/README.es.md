@@ -12,6 +12,7 @@ Caso de estudio retrospectivo de evaluación NLU en español, calidad de datos, 
 - Contacto humano +3: 128/208; horario de atención +3: 124/208; ninguno promovido.
 - 426 frases en 36 intents auditados; siete grupos duplicados; 52 pruebas controladas (17 de diciembre).
 - Diagnóstico de fronteras de documentación (22 de diciembre): 100 pruebas objetivo en cuatro versiones de referencia; 12/12 turnos de preparación correctos, pero el contexto probado no corrigió ninguna de las 12 combinaciones caso objetivo/versión.
+- Refinamiento documental −3 (22 de diciembre): 136/208 (65,38 %), +3,85 puntos porcentuales frente a referencia; TU025 mejora de 0/4 a 4/4, TU023 regresa de 4/4 a 0/4. Candidatas no promovidas.
 
 ## Métodos y evidencia
 
@@ -26,6 +27,7 @@ Caso de estudio retrospectivo de evaluación NLU en español, calidad de datos, 
 - [Control de migración Gemini](09_gemini_migration.es.md)
 - [Auditoría global de duplicados](10_duplicate_training_phrase_audit.es.md)
 - [11. Análisis de fronteras entre intents de documentación](11_documentation_intent_boundary_analysis.es.md)
+- [12. Refinamiento de fronteras entre intents de documentación](12_documentation_intent_boundary_refinement.es.md)
 - [Registro experimental](experiment_log.es.md)
 
 ## Evidencias públicas
@@ -33,6 +35,7 @@ Caso de estudio retrospectivo de evaluación NLU en español, calidad de datos, 
 - [Inventario de los 70 CSV históricos](evidence_inventory_2026-12-17.csv).
 - [Resultados públicos y diccionario de campos](../../results/public/README.es.md): 65 archivos fuente y 3.380 registros de predicción; cinco artefactos excluidos.
 - [Pruebas controladas de documentación (22 de diciembre)](../../results/public/documentation_controlled_probes_2026-12-22.csv): 100 registros objetivo, separados de las 3.380 predicciones históricas.
+- [Comparación documental entre versiones](../../results/public/documentation_boundary_cross_version_comparison_2026-12-22.csv) (52 filas) y [validación por ejecución](../../results/public/documentation_boundary_csv_validation_2026-12-22.csv) (16 filas), separadas del inventario histórico.
 - [Glosario técnico](../glossary.es.md).
 
 Caso de estudio publicado a partir del inventario y los logs compartidos. El 17 de diciembre de 2026 se verificaron localmente las 70 huellas SHA-256 y se generó la exportación pública. Los informes conservan sus limitaciones originales: los hallazgos por caso proceden de los registros de ejecución y no todos se han auditado nuevamente de forma independiente. Los archivos fuente completos, exportaciones del agente y credenciales no forman parte de esta selección pública. La exactitud corresponde al benchmark de desarrollo, no a un holdout independiente.
