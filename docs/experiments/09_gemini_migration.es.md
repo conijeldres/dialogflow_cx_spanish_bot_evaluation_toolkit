@@ -1,5 +1,7 @@
 # Control de migración del modelo generativo
 
+[Versión en inglés](09_gemini_migration.md) | [Inicio del proyecto](../../README.es.md) | [Índice de experimentos](README.es.md)
+
 Registro retrospectivo, 17-12-2026. Las métricas proceden del inventario local; las observaciones por caso, de los logs de ejecución y auditoría compartidos previamente, salvo indicación contraria. Véase el [inventario de evidencia](evidence_inventory_2026-12-17.csv). Los CSV originales y el estado del agente no se han inspeccionado de forma independiente durante esta sesión de documentación.
 
 ## Contexto (17-12-2026)
@@ -20,3 +22,5 @@ Se compararon los cuatro logs por caso: ninguna diferencia de intent predicho; h
 No se observaron cambios en este benchmark NLU versionado al momento de la comparación. No implica validación de todas las funciones generativas ni evidencia de que se invocó el modelo generativo seleccionado en cada turno. Funciones generativas, latencia, coste y respuesta de fallback requieren pruebas independientes.
 
 Evidencia: `results/nlu_v1_pre_gemini_migration_run{1,2}_2026-12-17.csv`, `results/nlu_v1_post_gemini_migration_run{1,2}_2026-12-17.csv`.
+
+**Acceso a la evidencia publicada:** [predicciones por caso](../../results/public/nlu_predictions.csv) · [resumen por ejecución](../../results/public/nlu_run_summary.csv) · [guía de evidencias](../../results/public/README.es.md). Las referencias originales a CSV, logs y scripts históricos de los informes identifican artefactos locales; no todos se publican.

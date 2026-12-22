@@ -1,5 +1,7 @@
 # Training phrase and entity annotation audit
 
+[Versión en español](03_entity_annotation_audit.es.md) | [Project home](../../README.md) | [Experiment index](README.md)
+
 Retrospective record, 2026-12-17. Metrics come from the local inventory; case-level observations come from previously shared run and audit logs, unless otherwise indicated. See [evidence inventory](evidence_inventory_2026-12-17.csv). Raw CSVs and agent state have not been independently inspected in this documentation session.
 
 ## Observed cases
@@ -23,3 +25,5 @@ The pre-cleaning draft score was 36/52; the post-cleaning result was 32/52 (one 
 ## Evidence
 
 `results/intent_parameter_annotations.csv`; `src/parameter_audit.py`, `src/parameter_usage_audit.py`, `src/audit_contact_other_professional_parameters.py`, `src/audit_contact_other_professional_usage_final.py`, `src/clean_contact_other_professional_annotations.py`; draft CSVs above. Field-by-field annotations are supported by the shared audit logs.
+
+**Published evidence:** [case-level predictions](../../results/public/nlu_predictions.csv) · [run summaries](../../results/public/nlu_run_summary.csv) · [evidence guide](../../results/public/README.md). Original references to historical CSVs, logs and scripts in the reports identify local artifacts; not all are published.

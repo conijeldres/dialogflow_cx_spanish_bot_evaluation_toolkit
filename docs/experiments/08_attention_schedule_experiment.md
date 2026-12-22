@@ -1,5 +1,7 @@
 # Controlled attention schedule +3 experiment
 
+[Versión en español](08_attention_schedule_experiment.es.md) | [Project home](../../README.md) | [Experiment index](README.md)
+
 Retrospective record, 2026-12-17. Metrics come from the local inventory; case-level observations come from previously shared run and audit logs, unless otherwise indicated. See [evidence inventory](evidence_inventory_2026-12-17.csv). Raw CSVs and agent state have not been independently inspected in this documentation session.
 
 ## Objective and intervention (2026-11-30)
@@ -19,3 +21,5 @@ All eight versions' repetitions had identical predicted intents in the shared CS
 The reported comparison found differences in Horario de atención's phrase list/count, plus disappearance of an undocumented auto:true field on the 20 original phrase parts following the update. The experiment cannot isolate the effect of new phrases from this metadata change and cross-training variability. The candidate was not promoted; baseline draft content was restored and checked.
 
 Evidence: `results/attention_schedule_cross_version_comparison_2026-11-30.csv`, `results/attention_schedule_controlled_probes_2026-11-30.txt`, `results/attention_schedule_structural_audit_2026-11-30.txt`, `results/nlu_attention_schedule_v{11,12,13,14}_run{1,2}_2026-11-30.csv`; `src/add_attention_schedule_variants.py`, `src/validate_attention_schedule_results.py`. Structural findings and probe counts come from previously shared logs.
+
+**Published evidence:** [case-level predictions](../../results/public/nlu_predictions.csv) · [run summaries](../../results/public/nlu_run_summary.csv) · [evidence guide](../../results/public/README.md). Original references to historical CSVs, logs and scripts in the reports identify local artifacts; not all are published. See also the [case-by-cohort comparison](../../results/public/cross_version_case_comparison.csv).

@@ -1,5 +1,7 @@
 # Contextualized single-turn and multiturn evaluation
 
+[Versión en español](05_contextualized_evaluation.es.md) | [Project home](../../README.md) | [Experiment index](README.md)
+
 Retrospective record, 2026-12-17. Metrics come from the local inventory; case-level observations come from previously shared run and audit logs, unless otherwise indicated. See [evidence inventory](evidence_inventory_2026-12-17.csv). Raw CSVs and agent state have not been independently inspected in this documentation session.
 
 ## Methodological correction
@@ -28,3 +30,5 @@ The benchmark runner's intent_correct compares the final predicted intent to exp
 ```
 
 Inputs: `data/evaluation/nlu_test_plan_contextualized.csv`; evidence: `nlu_evaluation_results_version_1_run1_2026-11-13.csv`, `nlu_contextual_version1_run1_2026-11-13.csv`, `nlu_contextualized_v1_run1_2026-11-16.csv` and repetitions. Earlier contextual CSVs use test_mode rather than evaluation_mode; the inventory does not count modes from that older schema. Scripts: `src/build_contextualized_test_plan.py`, `src/test_psychoped_multiturn_v1.py`, `src/validate_page_only_multiturn_v1.py`.
+
+**Published evidence:** [case-level predictions](../../results/public/nlu_predictions.csv) · [run summaries](../../results/public/nlu_run_summary.csv) · [evidence guide](../../results/public/README.md). Original references to historical CSVs, logs and scripts in the reports identify local artifacts; not all are published. Test input: [contextualized 52-case plan](../../data/evaluation/nlu_test_plan_contextualized.csv).

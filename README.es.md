@@ -1,6 +1,6 @@
 # Dialogflow CX Spanish Bot Evaluation Toolkit
 
-[English version](README.md)
+[English version](README.md) | [Experimentos](docs/experiments/README.es.md) | [Evidencias públicas](results/public/README.es.md) | [Glosario](docs/glossary.es.md)
 
 **Proyecto de portafolio desarrollado en Python para evaluar intents en español, diseñar conversaciones, auditar datos de entrenamiento y realizar experimentos NLU controlados en Dialogflow CX.**
 
@@ -66,8 +66,8 @@ El runner actual desactiva webhooks en las solicitudes evaluadas. La exactitud N
 | [src/](src/) | Herramientas de evaluación, diagnóstico, intervención y versionado |
 | [scripts/](scripts/) | Utilidades locales de evaluación e inventario |
 | [docs/](docs/) | Diseño del agente y metodología de evaluación |
-| [docs/experiments/](docs/experiments/) | Informes experimentales bilingües e inventario |
-| [results/](results/) | Artefactos seleccionados para publicar; la evidencia histórica completa permanece en local |
+| [docs/experiments/](docs/experiments/README.es.md) | Informes experimentales bilingües e inventario |
+| [results/public/](results/public/README.es.md) | Evidencias públicas seleccionadas; los CSV originales permanecen en local |
 
 ### Documentos principales
 
@@ -79,6 +79,8 @@ El runner actual desactiva webhooks en las solicitudes evaluadas. La exactitud N
 - [Variabilidad entre versiones](docs/experiments/06_cross_version_variability.es.md)
 - [Auditoría global de duplicados](docs/experiments/10_duplicate_training_phrase_audit.es.md)
 - [Inventario de evidencias](docs/experiments/evidence_inventory_2026-12-17.csv)
+- [Evidencias públicas y diccionario de campos](results/public/README.es.md)
+- [Glosario técnico](docs/glossary.es.md)
 
 ## Reproducir una evaluación NLU
 
@@ -106,10 +108,10 @@ Para comparar, conservar el identificador de versión evaluada y el plan de prue
 - El benchmark se reutilizó durante el desarrollo; afirmar generalización independiente requeriría un nuevo holdout. La igualdad de configuración no demuestra igualdad de parámetros entrenados.
 - Los resultados son descriptivos y no se afirma significancia estadística ni impacto de un despliegue real.
 - Próximos pasos: ampliar cobertura independiente, mejorar la métrica multiturn, resolver límites entre intents y evaluar comportamiento de extremo a extremo.
-- Los artefactos, scripts y resultados requieren una revisión de privacidad y seguridad antes de publicarse. Snapshots brutos, credenciales y respaldos binarios quedan fuera del portafolio público.
+- La exportación pública del 17 de diciembre incluye 65 de los 70 CSV inventariados (3.380 registros archivo-caso), con cinco artefactos excluidos. Se publican campos seleccionados, no las rutas completas del agente ni los logs brutos. La revisión de privacidad sigue siendo necesaria para futuras publicaciones. Snapshots brutos, credenciales y respaldos binarios permanecen en local.
 
 ## Tecnologías
 
 Python · pandas · Google Cloud Dialogflow CX API · evidencia CSV · Git · diseño conversacional · QA lingüístico
 
-_Última actualización documental: 17 de diciembre de 2026._
+_Última actualización documental: 22 de diciembre de 2026. Los resultados experimentales corresponden al registro del 17 de diciembre._

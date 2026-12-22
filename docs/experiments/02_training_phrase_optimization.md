@@ -1,5 +1,7 @@
 # Exploratory training phrase optimization
 
+[Versión en español](02_training_phrase_optimization.es.md) | [Project home](../../README.md) | [Experiment index](README.md)
+
 Retrospective record, 2026-12-17. Metrics come from the local inventory; case-level observations come from previously shared run and audit logs, unless otherwise indicated. See [evidence inventory](evidence_inventory_2026-12-17.csv). Raw CSVs and agent state have not been independently inspected in this documentation session.
 
 ## Method
@@ -37,3 +39,5 @@ These are sequential exploratory states, not independent controlled treatment re
 ## Scripts and evidence
 
 `src/add_*_variants.py`, `src/cleanup_contact_support_intent.py`, `src/cleanup_internal_referral_intent.py`, `src/remove_human_contact_variants_round2.py`, `src/remove_justify_late_variants.py`; all CSV prefixes in the table refer to local `results/`.
+
+**Published evidence:** [case-level predictions](../../results/public/nlu_predictions.csv) · [run summaries](../../results/public/nlu_run_summary.csv) · [evidence guide](../../results/public/README.md). Original references to historical CSVs, logs and scripts in the reports identify local artifacts; not all are published.

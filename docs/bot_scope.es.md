@@ -1,5 +1,7 @@
 # Alcance del bot
 
+[Versión en inglés](bot_scope.md) | [Inicio del proyecto](../README.es.md)
+
 ## Proyecto
 
 Dialogflow CX Spanish Bot Evaluation Toolkit

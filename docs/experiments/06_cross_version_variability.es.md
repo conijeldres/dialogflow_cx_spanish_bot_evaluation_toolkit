@@ -1,5 +1,7 @@
 # Repetibilidad y variabilidad entre versiones
 
+[Versión en inglés](06_cross_version_variability.md) | [Inicio del proyecto](../../README.es.md) | [Índice de experimentos](README.es.md)
+
 Registro retrospectivo, 17-12-2026. Las métricas proceden del inventario local; las observaciones por caso, de los logs de ejecución y auditoría compartidos previamente, salvo indicación contraria. Véase el [inventario de evidencia](evidence_inventory_2026-12-17.csv). Los CSV originales y el estado del agente no se han inspeccionado de forma independiente durante esta sesión de documentación.
 
 ## Diseño experimental
@@ -34,3 +36,5 @@ El grupo de referencia totaliza **128/208 = 61,54 %** (una ejecución por versi�
 Las diferencias observadas son compatibles con variación de entrenamiento o de servicio, pero no se ha establecido el mecanismo subyacente. Comparar configuración no demuestra igualdad de los parámetros del modelo entrenado. Iguales predicciones entre ejecuciones no implican idénticos valores de confianza.
 
 Evidencia: `results/baseline_cross_version_case_analysis_2026-11-16.csv`; `src/create_baseline_replicates_v4_v6.py`, `src/compare_v2_v3_content.py`, `src/audit_nlu_settings_draft_versions.py`; prefijos CSV en la tabla. No incluir archivos V2/V3 originales invalidados.
+
+**Acceso a la evidencia publicada:** [predicciones por caso](../../results/public/nlu_predictions.csv) · [resumen por ejecución](../../results/public/nlu_run_summary.csv) · [guía de evidencias](../../results/public/README.es.md). Las referencias originales a CSV, logs y scripts históricos de los informes identifican artefactos locales; no todos se publican. Véase también la [comparación por caso y cohorte](../../results/public/cross_version_case_comparison.csv).

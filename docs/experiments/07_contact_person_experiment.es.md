@@ -1,5 +1,7 @@
 # Experimento controlado contacto humano +3
 
+[Versión en inglés](07_contact_person_experiment.md) | [Inicio del proyecto](../../README.es.md) | [Índice de experimentos](README.es.md)
+
 Registro retrospectivo, 17-12-2026. Las métricas proceden del inventario local; las observaciones por caso, de los logs de ejecución y auditoría compartidos previamente, salvo indicación contraria. Véase el [inventario de evidencia](evidence_inventory_2026-12-17.csv). Los CSV originales y el estado del agente no se han inspeccionado de forma independiente durante esta sesión de documentación.
 
 ## Hipótesis e intervención (16-11-2026)
@@ -25,3 +27,5 @@ No promover la candidata. Restaurar los datos de referencia para futuros experim
 ## Evidencia
 
 `src/add_contact_person_variants.py`, `src/create_contact_person_experiment_replicates.py`; `results/nlu_contact_person_v{7,8,9,10}_run{1,2}_2026-11-16.csv` (patrón de archivos individuales).
+
+**Acceso a la evidencia publicada:** [predicciones por caso](../../results/public/nlu_predictions.csv) · [resumen por ejecución](../../results/public/nlu_run_summary.csv) · [guía de evidencias](../../results/public/README.es.md). Las referencias originales a CSV, logs y scripts históricos de los informes identifican artefactos locales; no todos se publican. Véase también la [comparación por caso y cohorte](../../results/public/cross_version_case_comparison.csv).
