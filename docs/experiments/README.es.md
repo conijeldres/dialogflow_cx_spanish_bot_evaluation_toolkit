@@ -10,7 +10,8 @@ Caso de estudio retrospectivo de evaluación NLU en español, calidad de datos, 
 - V1 contextualizado: 35/52 (67,31 %), frente a 31/52 bajo protocolo single-turn original; la diferencia es metodológica.
 - Cuatro versiones de referencia: 128/208 (61,54 %); 27 siempre correctos, 16 siempre incorrectos, nueve variables.
 - Contacto humano +3: 128/208; horario de atención +3: 124/208; ninguno promovido.
-- 426 frases en 36 intents auditados; siete grupos duplicados; 52 pruebas controladas.
+- 426 frases en 36 intents auditados; siete grupos duplicados; 52 pruebas controladas (17 de diciembre).
+- Diagnóstico de fronteras de documentación (22 de diciembre): 100 pruebas objetivo en cuatro versiones de referencia; 12/12 turnos de preparación correctos, pero el contexto probado no corrigió ninguna de las 12 combinaciones caso objetivo/versión.
 
 ## Métodos y evidencia
 
@@ -24,12 +25,14 @@ Caso de estudio retrospectivo de evaluación NLU en español, calidad de datos, 
 - [Horario de atención +3](08_attention_schedule_experiment.es.md)
 - [Control de migración Gemini](09_gemini_migration.es.md)
 - [Auditoría global de duplicados](10_duplicate_training_phrase_audit.es.md)
+- [11. Análisis de fronteras entre intents de documentación](11_documentation_intent_boundary_analysis.es.md)
 - [Registro experimental](experiment_log.es.md)
 
 ## Evidencias públicas
 
 - [Inventario de los 70 CSV históricos](evidence_inventory_2026-12-17.csv).
 - [Resultados públicos y diccionario de campos](../../results/public/README.es.md): 65 archivos fuente y 3.380 registros de predicción; cinco artefactos excluidos.
+- [Pruebas controladas de documentación (22 de diciembre)](../../results/public/documentation_controlled_probes_2026-12-22.csv): 100 registros objetivo, separados de las 3.380 predicciones históricas.
 - [Glosario técnico](../glossary.es.md).
 
 Caso de estudio publicado a partir del inventario y los logs compartidos. El 17 de diciembre de 2026 se verificaron localmente las 70 huellas SHA-256 y se generó la exportación pública. Los informes conservan sus limitaciones originales: los hallazgos por caso proceden de los registros de ejecución y no todos se han auditado nuevamente de forma independiente. Los archivos fuente completos, exportaciones del agente y credenciales no forman parte de esta selección pública. La exactitud corresponde al benchmark de desarrollo, no a un holdout independiente.

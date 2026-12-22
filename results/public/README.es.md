@@ -13,8 +13,11 @@ La exportación local de datos públicos del 17 de diciembre de 2026 utilizó el
 | [cross_version_case_comparison.csv](cross_version_case_comparison.csv) | Número de versiones correctas por caso en tres cohortes de cuatro versiones | 52 |
 | [duplicate_group_members.csv](duplicate_group_members.csv) | ID, tipo y miembros de cada grupo de duplicados | 15 |
 | [duplicate_probes.csv](duplicate_probes.csv) | Metadatos y predicciones de las pruebas controladas | 52 |
+| [documentation_controlled_probes_2026-12-22.csv](documentation_controlled_probes_2026-12-22.csv) | Diagnóstico posterior de fronteras: textos de prueba en español, preparación y resultados objetivo | 100 |
 
 Se verificaron los 70 CSV fuente; se excluyeron cuatro ejecuciones V2/V3 mal etiquetadas y un artefacto local mutable. Las 3.380 filas de predicciones corresponden a 65 × 52 registros archivo-caso, no a observaciones independientes. Las comparaciones de cohortes utilizan una ejecución por versión tras comprobar la concordancia de predicciones entre repeticiones.
+
+Las pruebas de documentación del 22 de diciembre son una incorporación posterior, no parte del exportador del 17 de diciembre ni de su inventario de 70 fuentes. El CSV revisado conserva todos los campos y filas de la ejecución correcta compartida, normalizado a UTF-8 sin BOM y saltos LF; véase el [experimento 11](../../docs/experiments/11_documentation_intent_boundary_analysis.es.md) para procedencia, huella y limitaciones. Sus recuentos de estados no deben agregarse a la exactitud del benchmark de desarrollo.
 
 ## Diccionario de campos
 
@@ -31,10 +34,20 @@ Se verificaron los 70 CSV fuente; se excluyeron cuatro ejecuciones V2/V3 mal eti
 | `group_id`, `duplicate_type`, `intent` | Grupo de duplicados, tipo exacto o normalizado e intent miembro. |
 | `probe_id`, `context`, `setup_valid`, `current_page`, `status` | Identificador de prueba, contexto, validez de preparación, página activa y estado registrado. |
 
+### Campos adicionales de las pruebas de documentación
+
+| Campo | Significado |
+|---|---|
+| `text`, `purpose` | Texto sintético original en español y contraste estudiado. |
+| `semantic_target`, `training_owner` | Intent preferido según diseño; intent(s) propietario(s) de la frase exacta, si procede. Pueden diferir. |
+| `observation_only`, `preferred_match`, `status` | Indicador de observación, igualdad de etiquetas (vacío sin objetivo) y estado OK/FAIL/OBSERVE. OBSERVE prevalece sobre la igualdad. |
+| `setup_text`, `setup_predicted_intent`, `setup_page`, `setup_confidence`, `setup_match_type`, `setup_valid` | Texto de preparación y resultado medido; vacíos en pruebas desde Start Page. |
+| `target_executed` | Si se intentó el objetivo; verdadero en los 100 registros de esta ejecución. |
+
 ## Alcance y reproducibilidad
 
 Las expresiones completas de los logs históricos, rutas de sesión y recursos, snapshots brutos del agente, valores de parámetros y credenciales quedan fuera de esta exportación pública. Los CSV originales permanecen en local. La exportación no demuestra por sí sola la ausencia de información personal en nombres de intents o páginas definidos por el usuario; futuras publicaciones requieren revisión de privacidad.
 
-Los CSV públicos permiten analizar el benchmark de desarrollo documentado, no rendimiento en un holdout independiente ni éxito conversacional de extremo a extremo. Reproducir predicciones en vivo requiere un agente equivalente autorizado y la configuración/versión correspondiente; la exportación no constituye el agente entrenado. Volver a ejecutar el exportador requiere los CSV originales en local y genera el README de evidencias en inglés; esta guía española se mantiene como documentación complementaria.
+Los CSV públicos permiten analizar el benchmark de desarrollo documentado, no rendimiento en un holdout independiente ni éxito conversacional de extremo a extremo. Reproducir predicciones en vivo requiere un agente equivalente autorizado y la configuración/versión correspondiente; la exportación no constituye el agente entrenado. Volver a ejecutar el exportador requiere los CSV originales en local y genera el README de evidencias en inglés; esta guía española se mantiene como documentación complementaria. El exportador es anterior a las pruebas de documentación, por lo que debe conservarse el CSV separado y recuperarse esta sección posterior si se regenera el README inglés.
 
 Véanse [metodología](../../docs/evaluation_methodology.es.md), [métricas](../../docs/evaluation_metrics_es.md) y [glosario técnico](../../docs/glossary.es.md).
