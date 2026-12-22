@@ -52,6 +52,10 @@ Registro retrospectivo que separa cambios exploratorios de borrador, cambios de 
 | V12 | Horario de atención +3 | 31/52 | 59.62% | `nlu_attention_schedule_v12_…` |
 | V13 | Horario de atención +3 | 29/52 | 55.77% | `nlu_attention_schedule_v13_…` |
 | V14 | Horario de atención +3 | 32/52 | 61.54% | `nlu_attention_schedule_v14_…` |
+| V15 | Refinamiento documental −3 | 35/52 | 67.31% | `nlu_documentation_boundary_v15_…` |
+| V16 | Refinamiento documental −3 | 34/52 | 65.38% | `nlu_documentation_boundary_v16_…` |
+| V17 | Refinamiento documental −3 | 33/52 | 63.46% | `nlu_documentation_boundary_v17_…` |
+| V18 | Refinamiento documental −3 | 34/52 | 65.38% | `nlu_documentation_boundary_v18_…` |
 
 ## Diagnósticos de solo lectura
 
@@ -64,6 +68,10 @@ Registro retrospectivo que separa cambios exploratorios de borrador, cambios de 
 | 17-12-2026 | Duplicados globales y ámbito | 7 grupos; 9 comparaciones con ámbito común | Distinguir duplicados contextuales y globales |
 | 17-12-2026 | Probes duplicados | 13 condiciones, 52 pruebas, sin fallos de preparación | Conservar contextuales; estudiar documentación |
 | 22-12-2026 | [Análisis de fronteras entre intents de documentación](11_documentation_intent_boundary_analysis.es.md) | 100 pruebas objetivo; 12/12 preparaciones válidas; tres casos del benchmark 0/4 con y sin el contexto probado | Conservar referencia; proponer refinamiento aislado de fronteras |
+
+## Intervención replicada posterior (22 de diciembre)
+
+[Experimento 12](12_documentation_intent_boundary_refinement.es.md): tres frases eliminadas de Documentación (25 → 22), con desaparición observada de 34 atributos `auto` y actualización del recuento derivado. V15–V18 comparten la configuración observada aprobada. Validación offline de 16 ejecuciones de referencia/candidatas: 0/416 cambios de intent entre repeticiones, preparaciones 32/32 válidas por cohorte. Comparación de una ejecución por versión: 128/208 → 136/208 (+3,85 puntos porcentuales), TU025 0/4 → 4/4, TU023 4/4 → 0/4. Se preservan 23/27 casos siempre correctos de referencia. No promover; V1 permanece como referencia. El [CSV por caso](../../results/public/documentation_boundary_cross_version_comparison_2026-12-22.csv) y el [resumen de validación](../../results/public/documentation_boundary_csv_validation_2026-12-22.csv) amplían la evidencia pública sin cambiar el inventario del 17 de diciembre.
 
 ## Próxima etapa / limitaciones
 

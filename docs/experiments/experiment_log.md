@@ -52,6 +52,10 @@ This retrospective register separates exploratory draft changes, protocol change
 | V12 | Attention schedule +3 | 31/52 | 59.62% | `nlu_attention_schedule_v12_…` |
 | V13 | Attention schedule +3 | 29/52 | 55.77% | `nlu_attention_schedule_v13_…` |
 | V14 | Attention schedule +3 | 32/52 | 61.54% | `nlu_attention_schedule_v14_…` |
+| V15 | Documentation boundary −3 | 35/52 | 67.31% | `nlu_documentation_boundary_v15_…` |
+| V16 | Documentation boundary −3 | 34/52 | 65.38% | `nlu_documentation_boundary_v16_…` |
+| V17 | Documentation boundary −3 | 33/52 | 63.46% | `nlu_documentation_boundary_v17_…` |
+| V18 | Documentation boundary −3 | 34/52 | 65.38% | `nlu_documentation_boundary_v18_…` |
 
 ## Read-only diagnostics
 
@@ -64,6 +68,10 @@ This retrospective register separates exploratory draft changes, protocol change
 | 2026-12-17 | Global phrase duplication and scope | 7 groups; 9 pair comparisons share scope | Separate contextual from global duplicates |
 | 2026-12-17 | Duplicate probes | 13 conditions, 52 target trials, no setup failure | Preserve contextual groups; inspect documentation boundary |
 | 2026-12-22 | [Documentation intent boundary analysis](11_documentation_intent_boundary_analysis.md) | 100 target trials; 12/12 setup valid; all three benchmark cases 0/4 both with and without tested context | Preserve baseline; propose isolated boundary refinement |
+
+## Later replicated intervention (22 December)
+
+[Experiment 12](12_documentation_intent_boundary_refinement.md): three phrases removed from Documentación (25 → 22), with observed loss of 34 `auto` attributes and updated derived count. V15–V18 share the approved observed configuration. Offline validation of 16 reference/candidate runs: 0/416 selected-intent changes across repeats, 32/32 valid setups per cohort. One run per version: 128/208 → 136/208 (+3.85 percentage points), TU025 0/4 → 4/4, TU023 4/4 → 0/4. Preserved 23/27 reference always-correct cases. Do not promote; V1 remains the reference. The [case CSV](../../results/public/documentation_boundary_cross_version_comparison_2026-12-22.csv) and [validation summary](../../results/public/documentation_boundary_csv_validation_2026-12-22.csv) extend public evidence without changing the 17 December inventory.
 
 ## Next stage / limitations
 
