@@ -16,12 +16,15 @@ La exportación local de datos públicos del 17 de diciembre de 2026 utilizó el
 | [documentation_controlled_probes_2026-12-22.csv](documentation_controlled_probes_2026-12-22.csv) | Diagnóstico posterior de fronteras: textos de prueba en español, preparación y resultados objetivo | 100 |
 | [documentation_boundary_cross_version_comparison_2026-12-22.csv](documentation_boundary_cross_version_comparison_2026-12-22.csv) | Comparación por caso de V1/V4–V6 y V15–V18 (ejecución 1) | 52 |
 | [documentation_boundary_csv_validation_2026-12-22.csv](documentation_boundary_csv_validation_2026-12-22.csv) | Validación offline de 16 CSV originales | 16 |
+| [certificate_delivery_controlled_probes_2026-12-27.csv](certificate_delivery_controlled_probes_2026-12-27.csv) | Diagnóstico posterior entrega/certificados, sin rutas privadas de recursos | 64 |
 
 Se verificaron los 70 CSV fuente; se excluyeron cuatro ejecuciones V2/V3 mal etiquetadas y un artefacto local mutable. Las 3.380 filas de predicciones corresponden a 65 × 52 registros archivo-caso, no a observaciones independientes. Las comparaciones de cohortes utilizan una ejecución por versión tras comprobar la concordancia de predicciones entre repeticiones.
 
 Las pruebas de documentación del 22 de diciembre son una incorporación posterior, no parte del exportador del 17 de diciembre ni de su inventario de 70 fuentes. El CSV revisado conserva todos los campos y filas de la ejecución correcta compartida, normalizado a UTF-8 sin BOM y saltos LF; véase el [experimento 11](../../docs/experiments/11_documentation_intent_boundary_analysis.es.md) para procedencia, huella y limitaciones. Sus recuentos de estados no deben agregarse a la exactitud del benchmark de desarrollo.
 
 Los dos CSV del [experimento 12](../../docs/experiments/12_documentation_intent_boundary_refinement.es.md) son evidencia derivada posterior, no parte de la exportación histórica ni de las 100 pruebas del experimento 11. Conservan todas las celdas de los derivados compartidos, normalizados a UTF-8 sin BOM y LF. La comparación usa una ejecución por versión; el resumen registra las 16 ejecuciones verificadas localmente. Sus huellas de origen identifican CSV privados, no archivos públicos ni el modelo entrenado. No sumar estos registros a las 3.380 predicciones históricas.
+
+El [experimento 13](../../docs/experiments/13_certificate_delivery_boundary_analysis.es.md) añade 64 pruebas diagnósticas, no casos nuevos del benchmark ni de holdout. El CSV público conserva 15 de las 16 columnas originales y todas las filas. Se excluyó únicamente `tested_flow_version` para no divulgar rutas de recursos cloud; se conserva `version_id`. El informe registra las huellas de origen y de la proyección.
 
 ## Diccionario de campos
 
@@ -59,10 +62,19 @@ Los dos CSV del [experimento 12](../../docs/experiments/12_documentation_intent_
 | `multiturn_valid_setups`, `multiturn_setup_and_final_intent_correct`, `invalid_setup_case_ids` | Recuento de preparaciones válidas, aciertos conjuntos de preparación e intent final, e IDs con preparación inválida. No comprueba destino final. |
 | `prediction_changes_vs_run1` | Cambios de etiqueta seleccionada frente a la primera ejecución; no mide cambios de confianza. |
 
+### Campos adicionales del experimento 13
+
+| Campo | Significado |
+|---|---|
+| `cohort` | Referencia (baseline) o candidatas del refinamiento documental (documentation_boundary). |
+| `historical_training_owner` | Propietario(s) exacto(s) según la auditoría histórica; vacío significa que no se afirma control exacto. |
+| `semantic_match` | Coincidencia de la etiqueta objetivo y tipo INTENT; vacío para observación sin puntuación. |
+| `current_page` | Página devuelta tras la prueba, no verificación del cumplimiento de la tarea. |
+
 ## Alcance y reproducibilidad
 
 Las expresiones completas de los logs históricos, rutas de sesión y recursos, snapshots brutos del agente, valores de parámetros y credenciales quedan fuera de esta exportación pública. Los CSV originales permanecen en local. La exportación no demuestra por sí sola la ausencia de información personal en nombres de intents o páginas definidos por el usuario; futuras publicaciones requieren revisión de privacidad.
 
-Los CSV públicos permiten analizar el benchmark de desarrollo documentado, no rendimiento en un holdout independiente ni éxito conversacional de extremo a extremo. Reproducir predicciones en vivo requiere un agente equivalente autorizado y la configuración/versión correspondiente; la exportación no constituye el agente entrenado. Volver a ejecutar el exportador requiere los CSV originales en local y genera el README de evidencias en inglés; esta guía española se mantiene como documentación complementaria. El exportador es anterior a los experimentos 11 y 12; conservar sus tres CSV separados y recuperar sus secciones de documentación si se regenera el README inglés.
+Los CSV públicos permiten analizar el benchmark de desarrollo documentado, no rendimiento en un holdout independiente ni éxito conversacional de extremo a extremo. Reproducir predicciones en vivo requiere un agente equivalente autorizado y la configuración/versión correspondiente; la exportación no constituye el agente entrenado. Volver a ejecutar el exportador requiere los CSV originales en local y genera el README de evidencias en inglés; esta guía española se mantiene como documentación complementaria. El exportador es anterior a los experimentos 11–13; conservar sus cuatro CSV separados y recuperar sus secciones de documentación si se regenera el README inglés.
 
 Véanse [metodología](../../docs/evaluation_methodology.es.md), [métricas](../../docs/evaluation_metrics_es.md) y [glosario técnico](../../docs/glossary.es.md).

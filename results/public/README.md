@@ -16,12 +16,15 @@ The local public-data export on 17 December 2026 used the [exporter](../../scrip
 | [documentation_controlled_probes_2026-12-22.csv](documentation_controlled_probes_2026-12-22.csv) | Later documentation boundary diagnostic: Spanish probe texts, setup and target results | 100 |
 | [documentation_boundary_cross_version_comparison_2026-12-22.csv](documentation_boundary_cross_version_comparison_2026-12-22.csv) | Case comparison of V1/V4–V6 and V15–V18 (run 1) | 52 |
 | [documentation_boundary_csv_validation_2026-12-22.csv](documentation_boundary_csv_validation_2026-12-22.csv) | Offline validation of 16 original CSVs | 16 |
+| [certificate_delivery_controlled_probes_2026-12-27.csv](certificate_delivery_controlled_probes_2026-12-27.csv) | Later certificate/delivery diagnostic, without private resource paths | 64 |
 
 The 70 source CSVs were verified; four mislabelled V2/V3 runs and one mutable local artifact were excluded. The 3,380 prediction rows are 65 × 52 file-case records, not independent observations. Cohort comparisons use one run per version after checking agreement between repeated predictions.
 
 The 22 December documentation probes are a later addition, not part of the 17 December exporter or its 70-source inventory. The reviewed CSV preserves all fields and rows of the supplied successful run, normalized to UTF-8 without BOM and LF line endings; see [Experiment 11](../../docs/experiments/11_documentation_intent_boundary_analysis.md) for provenance, checksum, and limitations. Its status counts must not be aggregated with development-benchmark accuracy.
 
 The two [Experiment 12](../../docs/experiments/12_documentation_intent_boundary_refinement.md) CSVs are later derived evidence, separate from the historical export and the 100 Experiment 11 probes. They preserve all supplied derived cells, normalized to UTF-8 without BOM and LF. The comparison uses one run per version; the summary records the 16 locally validated runs. Source hashes identify private CSVs, not public files or the trained model. Do not add these records to the historical 3,380 predictions.
+
+[Experiment 13](../../docs/experiments/13_certificate_delivery_boundary_analysis.md) adds 64 diagnostic trials, not new benchmark or holdout cases. The public CSV preserves 15 of the 16 original columns and all rows. Only `tested_flow_version` is excluded to avoid publishing cloud resource paths; `version_id` remains. The report records both source and projection checksums.
 
 ## Reading the fields
 
@@ -59,10 +62,19 @@ The two [Experiment 12](../../docs/experiments/12_documentation_intent_boundary_
 | `multiturn_valid_setups`, `multiturn_setup_and_final_intent_correct`, `invalid_setup_case_ids` | Valid setup count, correct setup plus final-intent count, and IDs with invalid setup. Not final destination validation. |
 | `prediction_changes_vs_run1` | Selected-label changes versus run 1, not confidence changes. |
 
+### Additional Experiment 13 fields
+
+| Field | Meaning |
+|---|---|
+| `cohort` | Reference (baseline) or documentation boundary candidates (documentation_boundary). |
+| `historical_training_owner` | Historical exact training owner(s); blank means no exact-control claim. |
+| `semantic_match` | Equality with the semantic target and INTENT match type; blank for unscored observations. |
+| `current_page` | Page returned after the probe, not verification of task completion. |
+
 ## Scope and reproducibility
 
 Full original utterances from the historical logs, session/resource paths, raw agent snapshots, parameter values and credentials are outside this public export. The original CSVs remain local. The export alone does not establish the absence of personal information in user-defined intent or page labels, so future releases require privacy review.
 
-The public CSVs support analysis of the documented development benchmark, not independent holdout performance or end-to-end conversational success. Reproducing live predictions requires an authorized equivalent agent and matching configuration/version; the public export is not itself the trained agent. Re-running the exporter requires the original local CSVs and generates the English evidence README; the Spanish guide is maintained alongside it as documentation. The exporter predates Experiments 11 and 12; preserve their three separate CSVs and restore these later documentation sections if regenerating the English README.
+The public CSVs support analysis of the documented development benchmark, not independent holdout performance or end-to-end conversational success. Reproducing live predictions requires an authorized equivalent agent and matching configuration/version; the public export is not itself the trained agent. Re-running the exporter requires the original local CSVs and generates the English evidence README; the Spanish guide is maintained alongside it as documentation. The exporter predates Experiments 11–13; preserve their four separate CSVs and restore these later documentation sections if regenerating the English README.
 
 See [evaluation methodology](../../docs/evaluation_methodology.md), [metrics](../../docs/evaluation_metrics.md) and the [technical glossary](../../docs/glossary.md).

@@ -68,12 +68,17 @@ Registro retrospectivo que separa cambios exploratorios de borrador, cambios de 
 | 17-12-2026 | Duplicados globales y ámbito | 7 grupos; 9 comparaciones con ámbito común | Distinguir duplicados contextuales y globales |
 | 17-12-2026 | Probes duplicados | 13 condiciones, 52 pruebas, sin fallos de preparación | Conservar contextuales; estudiar documentación |
 | 22-12-2026 | [Análisis de fronteras entre intents de documentación](11_documentation_intent_boundary_analysis.es.md) | 100 pruebas objetivo; 12/12 preparaciones válidas; tres casos del benchmark 0/4 con y sin el contexto probado | Conservar referencia; proponer refinamiento aislado de fronteras |
+| 27-12-2026 | [Diagnóstico entrega/certificados](13_certificate_delivery_boundary_analysis.es.md) | 64 pruebas; TU023 4/4 → 0/4; C05 3/4 → 1/4; C06 4/4 en ambas cohortes | Cerrar optimización exploratoria; conservar V1 y no promover candidatas |
 
 ## Intervención replicada posterior (22 de diciembre)
 
 [Experimento 12](12_documentation_intent_boundary_refinement.es.md): tres frases eliminadas de Documentación (25 → 22), con desaparición observada de 34 atributos `auto` y actualización del recuento derivado. V15–V18 comparten la configuración observada aprobada. Validación offline de 16 ejecuciones de referencia/candidatas: 0/416 cambios de intent entre repeticiones, preparaciones 32/32 válidas por cohorte. Comparación de una ejecución por versión: 128/208 → 136/208 (+3,85 puntos porcentuales), TU025 0/4 → 4/4, TU023 4/4 → 0/4. Se preservan 23/27 casos siempre correctos de referencia. No promover; V1 permanece como referencia. El [CSV por caso](../../results/public/documentation_boundary_cross_version_comparison_2026-12-22.csv) y el [resumen de validación](../../results/public/documentation_boundary_csv_validation_2026-12-22.csv) amplían la evidencia pública sin cambiar el inventario del 17 de diciembre.
 
 ## Próxima etapa / limitaciones
+
+El [experimento 13](13_certificate_delivery_boundary_analysis.es.md) recomienda finalizar la optimización NLU exploratoria, preservar las candidatas y seleccionar V1 para la evaluación independiente antes de observar resultados de holdout. El [CSV público](../../results/public/certificate_delivery_controlled_probes_2026-12-27.csv) incorpora 64 registros nuevos fuera del inventario histórico; el análisis de publicación no realizó llamadas adicionales a la API. No se afirma rendimiento de producción.
+
+
 
 El diagnóstico del 22 de diciembre amplía posteriormente y en modo de solo lectura el registro histórico del 17 de diciembre. Se inspeccionaron su CSV y log de auditoría compartidos; los 100 registros objetivo están disponibles en el [archivo público de evidencia separado](../../results/public/documentation_controlled_probes_2026-12-22.csv), sin sumarse al inventario histórico. No se optimizó el modelo durante este ejercicio de documentación. Excluir archivos invalidados de comparaciones de versión, distinguir referencias y candidatas, conservar experimentos fallidos y crear un holdout intacto antes de afirmar generalización. Mejorar puntuación multiturn exigiendo preparación, intent y destino correctos. Evaluar fulfillment independientemente de exactitud NLU. Revisar y anonimizar artefactos, IDs de proyectos, credenciales, backups y datos personales antes de publicar. Contrastar CSV y logs originales antes de publicar afirmaciones por caso no validadas aquí de manera independiente.
 

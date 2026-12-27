@@ -68,12 +68,17 @@ This retrospective register separates exploratory draft changes, protocol change
 | 2026-12-17 | Global phrase duplication and scope | 7 groups; 9 pair comparisons share scope | Separate contextual from global duplicates |
 | 2026-12-17 | Duplicate probes | 13 conditions, 52 target trials, no setup failure | Preserve contextual groups; inspect documentation boundary |
 | 2026-12-22 | [Documentation intent boundary analysis](11_documentation_intent_boundary_analysis.md) | 100 target trials; 12/12 setup valid; all three benchmark cases 0/4 both with and without tested context | Preserve baseline; propose isolated boundary refinement |
+| 2026-12-27 | [Certificate/delivery diagnostic](13_certificate_delivery_boundary_analysis.md) | 64 trials; TU023 4/4 → 0/4; C05 3/4 → 1/4; C06 4/4 in both cohorts | Close exploratory optimization; retain V1 and do not promote candidates |
 
 ## Later replicated intervention (22 December)
 
 [Experiment 12](12_documentation_intent_boundary_refinement.md): three phrases removed from Documentación (25 → 22), with observed loss of 34 `auto` attributes and updated derived count. V15–V18 share the approved observed configuration. Offline validation of 16 reference/candidate runs: 0/416 selected-intent changes across repeats, 32/32 valid setups per cohort. One run per version: 128/208 → 136/208 (+3.85 percentage points), TU025 0/4 → 4/4, TU023 4/4 → 0/4. Preserved 23/27 reference always-correct cases. Do not promote; V1 remains the reference. The [case CSV](../../results/public/documentation_boundary_cross_version_comparison_2026-12-22.csv) and [validation summary](../../results/public/documentation_boundary_csv_validation_2026-12-22.csv) extend public evidence without changing the 17 December inventory.
 
 ## Next stage / limitations
+
+[Experiment 13](13_certificate_delivery_boundary_analysis.md) recommends ending exploratory NLU optimization, retaining the candidates and selecting V1 for independent evaluation before observing holdout results. The [public CSV](../../results/public/certificate_delivery_controlled_probes_2026-12-27.csv) adds 64 records outside the historical inventory; publication analysis made no additional API calls. No production performance is claimed.
+
+
 
 The 22 December diagnostic is a later, read-only extension to the 17 December historical register. Its supplied CSV and audit log were inspected; the 100 target records are available in the [separate public evidence file](../../results/public/documentation_controlled_probes_2026-12-22.csv), not counted in the historical inventory. No further model optimization was performed in this documentation exercise. Exclude superseded files from version comparison tables, distinguish control and candidate versions, retain unsuccessful experiments, and create an untouched holdout before claiming generalization. Improve future multiturn scoring to require correct setup, intent and destination. Verify route fulfillment independently of intent accuracy. Review and redact artifacts, cloud project IDs, credentials, backups, and any personal data before publishing. Re-check the source CSVs and logs before publishing case-level claims not independently validated here.
 
