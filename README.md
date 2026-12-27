@@ -30,6 +30,10 @@ The following figures describe the project's development benchmark, not independ
 | Human-contact experiment, four versions | 128/208 = 61.54% |
 | Attention-schedule experiment, four versions | 124/208 = 59.62% |
 
+### Held-out evaluation (27 December 2026)
+
+The frozen V1 [holdout study](docs/experiments/14_holdout_evaluation.md) uses 40 new synthetic targets, one per trained intent plus five expected NO_MATCH cases. Both runs achieved **15/40 (37.50%)**, or **10/35 (28.57%)** within the domain; all five expected NO_MATCH cases were correct. There were 22 unexpected NO_MATCHs and three wrong intents. All seven setup turns per run were valid; 0/40 selected labels changed between runs. The development and held-out figures are descriptive, not a controlled generalization comparison. No production or real-user performance is claimed.
+
 **Key findings**
 
 1. The transition from 31/52 to 35/52 in the same V1 corrected the evaluation protocol: four interview intents needed the appropriate conversational page. It is not evidence of an isolated model-training improvement.
@@ -105,13 +109,13 @@ For comparisons, retain both the tested version identifier and the test plan, re
 
 - The portfolio inventory contains 70 evaluation CSV files, each with 52 case rows. These 3,640 file-case rows are repeated measurements, not unique examples. The local integrity check matched all 70 source SHA-256 hashes.
 - Four initial V2/V3 runs incorrectly targeted V1 and are excluded from version comparisons; one mutable local result has no version. The corrected runs are documented.
-- The benchmark has been reused during development; independent generalization requires a new holdout set. Configuration equality does not prove equality of trained model parameters.
+- The development benchmark was reused during optimization. A separate frozen synthetic holdout has now been evaluated (Experiment 14); it is not an independently sampled real-user dataset and does not justify population or per-intent accuracy estimates. Configuration equality does not prove equality of trained model parameters.
 - Observations are descriptive; no formal statistical significance or real-world deployment impact is claimed.
-- Next steps include expanding independent coverage, improving multi-turn scoring, resolving intent taxonomy and evaluating end-to-end behaviour.
+- Next steps include end-to-end conversational QA, fallback and escalation review, and documentation of limitations. V1 and the held-out dataset remain frozen; no further tuning against these cases.
 - The 17 December public export includes 65 of the 70 inventoried CSVs (3,380 file-case records), with five artifacts excluded. Selected fields are published, not full agent resource paths or raw logs. Future releases still require privacy review. Raw snapshots, credentials and backup blobs remain local.
 
 ## Technology
 
 Python · pandas · Google Cloud Dialogflow CX API · CSV evidence · Git · conversational design · linguistic QA
 
-_Last documentation update: 22 December 2026. Experimental results reflect the record of 17 December._
+_Last documentation update: 27 December 2026 (Experiment 14)._

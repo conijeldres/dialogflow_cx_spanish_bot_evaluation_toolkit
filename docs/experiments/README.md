@@ -30,6 +30,7 @@ A retrospective case study of Spanish-language NLU evaluation, data quality, con
 - [11. Documentation intent boundary analysis](11_documentation_intent_boundary_analysis.md)
 - [12. Documentation intent boundary refinement](12_documentation_intent_boundary_refinement.md)
 - [13. Certificate and document delivery boundary analysis](13_certificate_delivery_boundary_analysis.md)
+- [14. Held-out evaluation of V1](14_holdout_evaluation.md)
 - [Experiment register](experiment_log.md)
 
 ## Public evidence
@@ -39,6 +40,7 @@ A retrospective case study of Spanish-language NLU evaluation, data quality, con
 - [Documentation controlled probes (22 December)](../../results/public/documentation_controlled_probes_2026-12-22.csv): 100 target records, separate from the historical 3,380 predictions.
 - [Documentation cross-version comparison](../../results/public/documentation_boundary_cross_version_comparison_2026-12-22.csv) (52 rows) and [run validation](../../results/public/documentation_boundary_csv_validation_2026-12-22.csv) (16 rows), separate from the historical inventory.
 - [Certificate/delivery controlled probes (27 December)](../../results/public/certificate_delivery_controlled_probes_2026-12-27.csv): 64 diagnostic records, separate from the benchmark.
+- [Holdout plan](../../data/evaluation/nlu_holdout_v1_2026-12-27.csv), [predictions](../../results/public/holdout_v1_predictions_2026-12-27.csv) (80 rows) and [validation](../../results/public/holdout_v1_run_validation_2026-12-27.csv) (two rows).
 - [Technical glossary](../glossary.md).
 
-Published case study reconstructed from the inventory and shared execution logs. On 17 December 2026 the local SHA-256 check verified all 70 source hashes and the public export was generated. Reports retain their original limitations: case-level findings derive from execution logs and have not all been independently reaudited. Complete source files, agent exports and credentials are outside this public selection. Accuracy measures the development benchmark, not an independent holdout.
+Published case study reconstructed from the inventory and shared execution logs. On 17 December 2026 the local SHA-256 check verified all 70 source hashes and the public export was generated. Reports retain their original limitations: case-level findings derive from execution logs and have not all been independently reaudited. Complete source files, agent exports and credentials are outside this public selection. Historical accuracy measures the development benchmark. Experiment 14 adds a frozen synthetic holdout: 15/40 (37.50%), 10/35 in-domain and 5/5 expected NO_MATCH, with no label changes across two runs. This does not establish real-user performance.
