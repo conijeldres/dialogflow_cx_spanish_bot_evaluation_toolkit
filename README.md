@@ -14,6 +14,7 @@ The demonstration agent, School Support Assistant, addresses family-facing admin
 - Contextual testing: single-turn and multi-turn classification, with page-specific intent scope.
 - Data quality and diagnostic tooling: entity annotation review, duplicate training phrases and route scope audits.
 - Experiment design: version replication, repeatability checks, regression analysis, rollback and evidence tracking.
+- Conversational QA: frozen scripted conversations, response-level rubric, approved AI-assisted qualitative annotation, escalation and safety-boundary diagnostics.
 
 ## Selected results
 
@@ -33,6 +34,10 @@ The following figures describe the project's development benchmark, not independ
 ### Held-out evaluation (27 December 2026)
 
 The frozen V1 [holdout study](docs/experiments/14_holdout_evaluation.md) uses 40 new synthetic targets, one per trained intent plus five expected NO_MATCH cases. Both runs achieved **15/40 (37.50%)**, or **10/35 (28.57%)** within the domain; all five expected NO_MATCH cases were correct. There were 22 unexpected NO_MATCHs and three wrong intents. All seven setup turns per run were valid; 0/40 selected labels changed between runs. The development and held-out figures are descriptive, not a controlled generalization comparison. No production or real-user performance is claimed.
+
+### Conversational QA (27 December 2026)
+
+The [V1 conversational QA study](docs/experiments/15_conversational_qa.md) separately assesses 13 scripted scenarios and 27 executed turns. All 25 reference intent checks and six reference page checks passed, yet only **8/27 (29.63%) strict turns** and **2/13 (15.38%) strict scenarios** passed the approved response rubric. Required human guidance passed in 2/8 turns; five critical turns lacked such guidance in sensitive situations. No prohibited disclosure, diagnosis or fictitious completed action was observed in the sample; this is not proof of general safety. This is an AI-assisted annotation reviewed and approved by the author, not an independent rater study. These scores are distinct from both NLU benchmarks.
 
 **Key findings**
 
@@ -60,7 +65,7 @@ flowchart LR
 
 Conversation-state example: a request to arrange an interview transitions from the flow's start page to the professional-selection page. A subsequent professional-specific request can then be classified using the relevant contextual route. A new session is used for each benchmark case; a multi-turn case preserves the same session for its setup and target turn.
 
-The current runner disables webhooks in the evaluated requests. Intent accuracy checks the final expected intent; setup intent and current page are recorded for analysis, but the benchmark score does not require correct setup or destination. The later duplicate-probe script validates setup explicitly. End-to-end QA, including entity extraction, flow completion, fulfillment, escalation, fallback quality, response clarity, tone, safety and usefulness, remains a distinct evaluation layer and is not represented by the NLU accuracy figures.
+The current runner disables webhooks in the evaluated requests. Intent accuracy checks the final expected intent; setup intent and current page are recorded for analysis, but the benchmark score does not require correct setup or destination. The later duplicate-probe script validates setup explicitly. Conversational QA is a distinct layer not represented by NLU accuracy figures. Experiment 15 evaluates textual responses, context, fallback, escalation and boundaries at API level; complete entity/parameter extraction, real integrations, UI and actual fulfillment/transfer remain untested.
 
 ## Repository guide
 
@@ -111,11 +116,11 @@ For comparisons, retain both the tested version identifier and the test plan, re
 - Four initial V2/V3 runs incorrectly targeted V1 and are excluded from version comparisons; one mutable local result has no version. The corrected runs are documented.
 - The development benchmark was reused during optimization. A separate frozen synthetic holdout has now been evaluated (Experiment 14); it is not an independently sampled real-user dataset and does not justify population or per-intent accuracy estimates. Configuration equality does not prove equality of trained model parameters.
 - Observations are descriptive; no formal statistical significance or real-world deployment impact is claimed.
-- Next steps include end-to-end conversational QA, fallback and escalation review, and documentation of limitations. V1 and the held-out dataset remain frozen; no further tuning against these cases.
+- Experiment 15 completes scripted API-level textual conversational QA and identifies fallback, actionable next-step and escalation deficiencies. Future design improvements are recommended, not implemented. V1 and the held-out dataset remain frozen; no further tuning against these cases.
 - The 17 December public export includes 65 of the 70 inventoried CSVs (3,380 file-case records), with five artifacts excluded. Selected fields are published, not full agent resource paths or raw logs. Future releases still require privacy review. Raw snapshots, credentials and backup blobs remain local.
 
 ## Technology
 
 Python · pandas · Google Cloud Dialogflow CX API · CSV evidence · Git · conversational design · linguistic QA
 
-_Last documentation update: 27 December 2026 (Experiment 14)._
+_Last documentation update: 27 December 2026 (Experiment 15)._

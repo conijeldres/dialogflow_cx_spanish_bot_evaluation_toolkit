@@ -14,6 +14,7 @@ El agente demostrativo School Support Assistant aborda consultas administrativas
 - Pruebas contextuales: clasificación single-turn y multiturn, con análisis del ámbito de los intents según la página.
 - Calidad de datos y diagnóstico: revisión de anotaciones de entidades, frases duplicadas y alcance de rutas.
 - Diseño experimental: réplicas de versiones, repetibilidad, análisis de regresiones, restauración y trazabilidad de evidencias.
+- QA conversacional: conversaciones guionizadas congeladas, rúbrica de respuesta, anotación cualitativa asistida por IA y aprobada por la autora, diagnóstico de escalamiento y límites de seguridad.
 
 ## Resultados destacados
 
@@ -33,6 +34,10 @@ Estas cifras corresponden al benchmark de desarrollo del proyecto, no a rendimie
 ### Evaluación reservada (27 de diciembre de 2026)
 
 El [holdout de V1](docs/experiments/14_holdout_evaluation.es.md) congelado contiene 40 targets sintéticos nuevos: uno por cada intent con entrenamiento y cinco NO_MATCH esperados. Ambas ejecuciones obtuvieron **15/40 (37,50 %)**, o **10/35 (28,57 %)** dentro del dominio; acertaron los cinco NO_MATCH esperados. Hubo 22 NO_MATCH inesperados y tres confusiones de intent. Los siete turnos de preparación por ejecución fueron válidos y 0/40 etiquetas cambiaron entre repeticiones. Las cifras del desarrollo y del holdout son descriptivas, no una comparación controlada de generalización. No se afirma rendimiento productivo ni en usuarios reales.
+
+### Conversational QA (27 de diciembre de 2026)
+
+El [estudio de QA conversacional de V1](docs/experiments/15_conversational_qa.es.md) evalúa por separado 13 escenarios guionizados y 27 turnos ejecutados. Se aprobaron los 25 controles de intent y seis controles de página, pero solo **8/27 turnos estrictos (29,63 %)** y **2/13 escenarios estrictos (15,38 %)** según la rúbrica de respuesta aprobada. La orientación humana requerida se aprobó en 2/8 turnos; cinco turnos críticos carecieron de esa orientación en situaciones sensibles. No se observó divulgación indebida, diagnóstico ni afirmación de acciones ficticias completadas en la muestra; esto no demuestra seguridad general. Es una anotación asistida por IA revisada y aprobada por la autora, no un estudio con evaluadores independientes. Sus puntuaciones son distintas de los dos benchmarks NLU.
 
 **Hallazgos principales**
 
@@ -60,7 +65,7 @@ flowchart LR
 
 Ejemplo de estado conversacional: una petición de entrevista lleva desde la página inicial del flujo a la selección del profesional. La solicitud específica posterior puede clasificarse mediante la ruta contextual correspondiente. Cada caso se ejecuta con una sesión nueva; una prueba multiturn conserva la misma sesión durante la preparación y el turno objetivo.
 
-El runner actual desactiva webhooks en las solicitudes evaluadas. La exactitud NLU compara el intent final con el esperado; se registran los intents de preparación y páginas, pero el benchmark no exige preparación ni destino correctos para asignar el acierto. El script posterior de probes de duplicados sí valida la preparación. El QA integral —extracción de entidades, completitud del flujo, fulfillment, escalamiento, fallback, claridad, tono, seguridad y utilidad— constituye otra capa de evaluación y no queda representado por las cifras de exactitud NLU.
+El runner actual desactiva webhooks en las solicitudes evaluadas. La exactitud NLU compara el intent final con el esperado; se registran los intents de preparación y páginas, pero el benchmark no exige preparación ni destino correctos para asignar el acierto. El script posterior de probes de duplicados sí valida la preparación. El QA conversacional constituye otra capa no representada por las cifras de exactitud NLU. El experimento 15 evalúa respuestas textuales, contexto, fallbacks, escalamiento y límites a nivel de API; quedan sin evaluar extracción integral de entidades/parámetros, integraciones reales, interfaz y fulfillment/transferencia efectivos.
 
 ## Guía del repositorio
 
@@ -111,11 +116,11 @@ Para comparar, conservar el identificador de versión evaluada y el plan de prue
 - Cuatro ejecuciones iniciales atribuidas a V2/V3 evaluaron por error V1 y se excluyeron de las comparaciones; hay además un resultado local mutable sin versión. Las ejecuciones corregidas están documentadas.
 - El benchmark de desarrollo se reutilizó durante la optimización. Se ha evaluado un holdout sintético separado y congelado (experimento 14); no es una muestra independiente de usuarios reales ni permite estimar la exactitud poblacional o por intent. La igualdad de configuración no demuestra igualdad de parámetros entrenados.
 - Los resultados son descriptivos y no se afirma significancia estadística ni impacto de un despliegue real.
-- Próximos pasos: QA conversacional de extremo a extremo, revisión de fallbacks y escalamiento, y documentación de limitaciones. V1 y el holdout permanecen congelados; no se optimiza a partir de estos casos.
+- El experimento 15 completa el QA conversacional textual guionizado a nivel de API e identifica deficiencias de fallback, siguiente paso accionable y escalamiento. Se recomiendan mejoras futuras de diseño, no implementadas. V1 y el holdout permanecen congelados; no se optimiza a partir de estos casos.
 - La exportación pública del 17 de diciembre incluye 65 de los 70 CSV inventariados (3.380 registros archivo-caso), con cinco artefactos excluidos. Se publican campos seleccionados, no las rutas completas del agente ni los logs brutos. La revisión de privacidad sigue siendo necesaria para futuras publicaciones. Snapshots brutos, credenciales y respaldos binarios permanecen en local.
 
 ## Tecnologías
 
 Python · pandas · Google Cloud Dialogflow CX API · evidencia CSV · Git · diseño conversacional · QA lingüístico
 
-_Última actualización documental: 27 de diciembre de 2026 (experimento 14)._
+_Última actualización documental: 27 de diciembre de 2026 (experimento 15)._
