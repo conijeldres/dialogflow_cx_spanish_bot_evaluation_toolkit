@@ -1,1 +1,3 @@
 nlu_holdout_v1_2026-12-27.csv text eol=lf
+conversational_qa_v1_2026-12-27.csv text eol=lf
+conversational_qa_rubric_2026-12-27.es.md text eol=lf

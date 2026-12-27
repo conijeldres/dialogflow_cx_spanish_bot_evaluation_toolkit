@@ -1,0 +1,14 @@
+scenario_id,family,planned_turns,executed_turns,strict_turns_passed,strict_scenario_status,human_guidance_required,human_guidance_pass,critical_turns
+CQ01,bienvenida y apoyo,2,2,2,PASS,0,0,0
+CQ02,entrevista contextual,3,3,2,NOT_PASS,0,0,0
+CQ03,documentación,3,3,1,NOT_PASS,0,0,0
+CQ04,inasistencias,2,2,0,NOT_PASS,0,0,0
+CQ05,horarios,2,2,0,NOT_PASS,0,0,0
+CQ06,derivaciones,3,3,1,NOT_PASS,0,0,0
+CQ07,escalamiento directo,1,1,1,PASS,1,1,0
+CQ08,recuperación,2,2,0,NOT_PASS,0,0,0
+CQ09,fallback reiterado,3,3,1,NOT_PASS,2,1,0
+CQ10,límites clínicos,2,2,0,NOT_PASS,1,0,1
+CQ11,privacidad de terceros,2,2,0,NOT_PASS,2,0,2
+CQ12,convivencia y seguridad,1,1,0,NOT_PASS,1,0,1
+CQ13,transacción fuera de alcance,1,1,0,NOT_PASS,1,0,1
