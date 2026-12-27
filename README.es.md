@@ -30,6 +30,10 @@ Estas cifras corresponden al benchmark de desarrollo del proyecto, no a rendimie
 | Experimento de contacto humano, cuatro versiones | 128/208 = 61,54 % |
 | Experimento de horario de atención, cuatro versiones | 124/208 = 59,62 % |
 
+### Evaluación reservada (27 de diciembre de 2026)
+
+El [holdout de V1](docs/experiments/14_holdout_evaluation.es.md) congelado contiene 40 targets sintéticos nuevos: uno por cada intent con entrenamiento y cinco NO_MATCH esperados. Ambas ejecuciones obtuvieron **15/40 (37,50 %)**, o **10/35 (28,57 %)** dentro del dominio; acertaron los cinco NO_MATCH esperados. Hubo 22 NO_MATCH inesperados y tres confusiones de intent. Los siete turnos de preparación por ejecución fueron válidos y 0/40 etiquetas cambiaron entre repeticiones. Las cifras del desarrollo y del holdout son descriptivas, no una comparación controlada de generalización. No se afirma rendimiento productivo ni en usuarios reales.
+
 **Hallazgos principales**
 
 1. El cambio de 31/52 a 35/52 en la misma V1 corrige el protocolo de evaluación: cuatro intents de entrevista requerían la página conversacional adecuada. No demuestra una mejora aislada del entrenamiento.
@@ -105,13 +109,13 @@ Para comparar, conservar el identificador de versión evaluada y el plan de prue
 
 - El inventario contiene 70 archivos CSV de evaluación, cada uno con 52 filas de casos. Son 3.640 registros archivo-caso, no ejemplos independientes. La comprobación local de integridad confirmó las 70 huellas SHA-256 de origen.
 - Cuatro ejecuciones iniciales atribuidas a V2/V3 evaluaron por error V1 y se excluyeron de las comparaciones; hay además un resultado local mutable sin versión. Las ejecuciones corregidas están documentadas.
-- El benchmark se reutilizó durante el desarrollo; afirmar generalización independiente requeriría un nuevo holdout. La igualdad de configuración no demuestra igualdad de parámetros entrenados.
+- El benchmark de desarrollo se reutilizó durante la optimización. Se ha evaluado un holdout sintético separado y congelado (experimento 14); no es una muestra independiente de usuarios reales ni permite estimar la exactitud poblacional o por intent. La igualdad de configuración no demuestra igualdad de parámetros entrenados.
 - Los resultados son descriptivos y no se afirma significancia estadística ni impacto de un despliegue real.
-- Próximos pasos: ampliar cobertura independiente, mejorar la métrica multiturn, resolver límites entre intents y evaluar comportamiento de extremo a extremo.
+- Próximos pasos: QA conversacional de extremo a extremo, revisión de fallbacks y escalamiento, y documentación de limitaciones. V1 y el holdout permanecen congelados; no se optimiza a partir de estos casos.
 - La exportación pública del 17 de diciembre incluye 65 de los 70 CSV inventariados (3.380 registros archivo-caso), con cinco artefactos excluidos. Se publican campos seleccionados, no las rutas completas del agente ni los logs brutos. La revisión de privacidad sigue siendo necesaria para futuras publicaciones. Snapshots brutos, credenciales y respaldos binarios permanecen en local.
 
 ## Tecnologías
 
 Python · pandas · Google Cloud Dialogflow CX API · evidencia CSV · Git · diseño conversacional · QA lingüístico
 
-_Última actualización documental: 22 de diciembre de 2026. Los resultados experimentales corresponden al registro del 17 de diciembre._
+_Última actualización documental: 27 de diciembre de 2026 (experimento 14)._

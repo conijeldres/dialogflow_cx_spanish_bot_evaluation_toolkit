@@ -17,6 +17,8 @@ The local public-data export on 17 December 2026 used the [exporter](../../scrip
 | [documentation_boundary_cross_version_comparison_2026-12-22.csv](documentation_boundary_cross_version_comparison_2026-12-22.csv) | Case comparison of V1/V4–V6 and V15–V18 (run 1) | 52 |
 | [documentation_boundary_csv_validation_2026-12-22.csv](documentation_boundary_csv_validation_2026-12-22.csv) | Offline validation of 16 original CSVs | 16 |
 | [certificate_delivery_controlled_probes_2026-12-27.csv](certificate_delivery_controlled_probes_2026-12-27.csv) | Later certificate/delivery diagnostic, without private resource paths | 64 |
+| [holdout_v1_predictions_2026-12-27.csv](holdout_v1_predictions_2026-12-27.csv) | V1 holdout predictions from two runs without private paths | 80 |
+| [holdout_v1_run_validation_2026-12-27.csv](holdout_v1_run_validation_2026-12-27.csv) | Validation of both original CSVs | 2 |
 
 The 70 source CSVs were verified; four mislabelled V2/V3 runs and one mutable local artifact were excluded. The 3,380 prediction rows are 65 × 52 file-case records, not independent observations. Cohort comparisons use one run per version after checking agreement between repeated predictions.
 
@@ -25,6 +27,8 @@ The 22 December documentation probes are a later addition, not part of the 17 De
 The two [Experiment 12](../../docs/experiments/12_documentation_intent_boundary_refinement.md) CSVs are later derived evidence, separate from the historical export and the 100 Experiment 11 probes. They preserve all supplied derived cells, normalized to UTF-8 without BOM and LF. The comparison uses one run per version; the summary records the 16 locally validated runs. Source hashes identify private CSVs, not public files or the trained model. Do not add these records to the historical 3,380 predictions.
 
 [Experiment 13](../../docs/experiments/13_certificate_delivery_boundary_analysis.md) adds 64 diagnostic trials, not new benchmark or holdout cases. The public CSV preserves 15 of the 16 original columns and all rows. Only `tested_flow_version` is excluded to avoid publishing cloud resource paths; `version_id` remains. The report records both source and projection checksums.
+
+[Experiment 14](../../docs/experiments/14_holdout_evaluation.md) adds a frozen synthetic holdout of 40 cases, measured twice (80 rows, not 80 unique cases). Full version resource paths were removed from the originals and run and version_id fields were added. Offline validation checks both originals and the projection without additional calls. The [frozen plan](../../data/evaluation/nlu_holdout_v1_2026-12-27.csv) is published separately. Do not aggregate with development or probe results.
 
 ## Reading the fields
 
@@ -71,10 +75,21 @@ The two [Experiment 12](../../docs/experiments/12_documentation_intent_boundary_
 | `semantic_match` | Equality with the semantic target and INTENT match type; blank for unscored observations. |
 | `current_page` | Page returned after the probe, not verification of task completion. |
 
+### Additional Experiment 14 fields
+
+| Field | Meaning |
+|---|---|
+| `run`, `version_id`, `plan_sha256`, `reference_inventory_sha256` | Repeat, requested version number and frozen artifact fingerprints. |
+| `family`, `linguistic_feature` | Functional family and linguistic design feature, not predicted labels. |
+| `setup_1_*`, `setup_2_*`, `setup_valid` | Expected and observed setup, including pages and match types. |
+| `target_executed`, `target_correct`, `case_correct` | Target execution and correctness, plus combined success; invalid setup would skip the target and count the case as failed. |
+| `detect_calls`, `calls`, `valid_setup_turns` | Per-case/run call counts and valid setup turns. |
+| Change fields versus Run 1 | Label, match-type, page and confidence stability; not weight equivalence. |
+
 ## Scope and reproducibility
 
 Full original utterances from the historical logs, session/resource paths, raw agent snapshots, parameter values and credentials are outside this public export. The original CSVs remain local. The export alone does not establish the absence of personal information in user-defined intent or page labels, so future releases require privacy review.
 
-The public CSVs support analysis of the documented development benchmark, not independent holdout performance or end-to-end conversational success. Reproducing live predictions requires an authorized equivalent agent and matching configuration/version; the public export is not itself the trained agent. Re-running the exporter requires the original local CSVs and generates the English evidence README; the Spanish guide is maintained alongside it as documentation. The exporter predates Experiments 11–13; preserve their four separate CSVs and restore these later documentation sections if regenerating the English README.
+The public CSVs support separate analysis of the documented development benchmark and synthetic holdout, not real-user performance or end-to-end conversational success. Reproducing live predictions requires an authorized equivalent agent and matching configuration/version; the public export is not itself the trained agent. Re-running the exporter requires the original local CSVs and generates the English evidence README; the Spanish guide is maintained alongside it as documentation. The historical exporter predates Experiments 11–14; preserve their six separate CSVs and restore these later documentation sections if regenerating the English README. Run `python -m src.validate_holdout_results` for offline holdout verification; without the originals it validates only the public projection.
 
 See [evaluation methodology](../../docs/evaluation_methodology.md), [metrics](../../docs/evaluation_metrics.md) and the [technical glossary](../../docs/glossary.md).
