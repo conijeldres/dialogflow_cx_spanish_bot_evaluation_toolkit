@@ -6,6 +6,8 @@ Caso de estudio retrospectivo de evaluación NLU en español, calidad de datos, 
 
 ## Hallazgos seleccionados
 
+[Síntesis de resultados y cuatro gráficos bilingües](results_overview.es.md) — visualización descriptiva de la evidencia existente, no un experimento nuevo.
+
 - Benchmark single-turn inicial: 25/52 (48,08 %).
 - V1 contextualizado: 35/52 (67,31 %), frente a 31/52 bajo protocolo single-turn original; la diferencia es metodológica.
 - Cuatro versiones de referencia: 128/208 (61,54 %); 27 siempre correctos, 16 siempre incorrectos, nueve variables.

@@ -4,6 +4,8 @@
 
 La exportación local de datos públicos del 17 de diciembre de 2026 utilizó el [script exportador](../../scripts/export_public_nlu_results.py) y el [inventario histórico de evidencias](../../docs/experiments/evidence_inventory_2026-12-17.csv). Verificó las huellas SHA-256 de origen, los recuentos de casos y los aciertos de intent. El exportador no realizó solicitudes a la API de Dialogflow.
 
+[Síntesis visual de resultados](../../docs/experiments/results_overview.es.md) · [Generador reproducible de figuras](../../scripts/build_results_visualizations.py) (solo utiliza evidencia publicada).
+
 ## Archivos
 
 | Archivo | Contenido | Filas de datos |

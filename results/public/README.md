@@ -4,6 +4,8 @@
 
 The local public-data export on 17 December 2026 used the [exporter](../../scripts/export_public_nlu_results.py) and the [historical evidence inventory](../../docs/experiments/evidence_inventory_2026-12-17.csv). It checked source SHA-256 hashes, case counts and intent correctness. No Dialogflow API requests were made by the exporter.
 
+[Visual results overview](../../docs/experiments/results_overview.md) · [Reproducible figure builder](../../scripts/build_results_visualizations.py) (uses published evidence only).
+
 ## Files
 
 | File | Content | Data rows |

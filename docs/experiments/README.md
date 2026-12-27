@@ -6,6 +6,8 @@ A retrospective case study of Spanish-language NLU evaluation, data quality, con
 
 ## Selected findings
 
+[Results overview and four bilingual figures](results_overview.md) — descriptive visualization of existing evidence, not a new experiment.
+
 - Initial single-turn benchmark: 25/52 (48.08%).
 - V1 fixed-version contextualized benchmark: 35/52 (67.31%), compared with 31/52 using the original single-turn protocol; the difference is methodological.
 - Four reference versions: 128/208 (61.54%); 27 stable-correct, 16 stable-wrong, nine variable cases.

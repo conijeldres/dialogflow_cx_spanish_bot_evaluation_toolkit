@@ -1,6 +1,6 @@
 # Dialogflow CX Spanish Bot Evaluation Toolkit
 
-[English version](README.md) | [Experimentos](docs/experiments/README.es.md) | [Evidencias públicas](results/public/README.es.md) | [Glosario](docs/glossary.es.md)
+[English version](README.md) | [Síntesis de resultados](docs/experiments/results_overview.es.md) | [Experimentos](docs/experiments/README.es.md) | [Evidencias públicas](results/public/README.es.md) | [Glosario](docs/glossary.es.md)
 
 **Proyecto de portafolio desarrollado en Python para evaluar intents en español, diseñar conversaciones, auditar datos de entrenamiento y realizar experimentos NLU controlados en Dialogflow CX.**
 
@@ -17,6 +17,8 @@ El agente demostrativo School Support Assistant aborda consultas administrativas
 - QA conversacional: conversaciones guionizadas congeladas, rúbrica de respuesta, anotación cualitativa asistida por IA y aprobada por la autora, diagnóstico de escalamiento y límites de seguridad.
 
 ## Resultados destacados
+
+[Síntesis visual de los 15 experimentos →](docs/experiments/results_overview.es.md)
 
 Estas cifras corresponden al benchmark de desarrollo del proyecto, no a rendimiento independiente en producción ni en un holdout.
 

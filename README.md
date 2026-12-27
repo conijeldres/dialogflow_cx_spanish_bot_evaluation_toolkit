@@ -1,6 +1,6 @@
 # Dialogflow CX Spanish Bot Evaluation Toolkit
 
-[Versión en español](README.es.md) | [Experiments](docs/experiments/README.md) | [Public evidence](results/public/README.md) | [Glossary](docs/glossary.md)
+[Versión en español](README.es.md) | [Results overview](docs/experiments/results_overview.md) | [Experiments](docs/experiments/README.md) | [Public evidence](results/public/README.md) | [Glossary](docs/glossary.md)
 
 **A Python-based portfolio project for Spanish-language intent evaluation, conversation design, training-data auditing and controlled NLU experimentation in Dialogflow CX.**
 
@@ -17,6 +17,8 @@ The demonstration agent, School Support Assistant, addresses family-facing admin
 - Conversational QA: frozen scripted conversations, response-level rubric, approved AI-assisted qualitative annotation, escalation and safety-boundary diagnostics.
 
 ## Selected results
+
+[Visual synthesis of all 15 experiments →](docs/experiments/results_overview.md)
 
 The following figures describe the project's development benchmark, not independent production or holdout performance.
 
